@@ -395,6 +395,41 @@ FUNCTIONS = {
         '`aes(group =)` でどれを結ぶか',
         'geom_line(aes(group = id))',
         'ggplot(dl, aes(時点, 値)) + geom_line(aes(group = id))'),
+    'geom_vline': (
+        '縦線を引く',
+        '`xintercept =`（線の位置）',
+        'geom_vline(xintercept = 0)',
+        'gp + geom_vline(xintercept = 6)'),
+    'geom_area': (
+        '線の下を塗る',
+        'ふつうは `data =` で塗る範囲だけを渡す',
+        'geom_area(fill = "tomato", alpha = 0.5)',
+        'ggplot(tibble(x = 1:5, y = 1:5), aes(x, y)) + geom_area()'),
+    'annotate': (
+        'グラフの中に文字や印を直接置く',
+        '`"text"`, `x =`, `y =`, `label =`',
+        'annotate("text", x = 6, y = 5, label = "ここ")',
+        'gp + annotate("text", x = 6, y = 5, label = "ここ")'),
+    'seq': (
+        '等間隔の数列を作る',
+        '始まり, 終わり, `by =`（間隔）か `length.out =`（個数）',
+        'seq(0, 25, length.out = 400)',
+        None),
+    'dchisq': (
+        'カイ二乗分布の密度（グラフの高さ）',
+        '値, `df =`（自由度）',
+        'dchisq(3, df = 5)',
+        None),
+    'qchisq': (
+        'カイ二乗分布の臨界値（面積から値を求める）',
+        '確率, `df =`（自由度）。右裾5%なら `0.95`',
+        'qchisq(0.95, df = 5)',
+        None),
+    'pchisq': (
+        'カイ二乗分布の面積（値から確率を求める）',
+        '値, `df =`, `lower.tail = FALSE`（右側の面積）',
+        'pchisq(13.6, df = 5, lower.tail = FALSE)',
+        None),
     'geom_hline': (
         '横線を引く',
         '`yintercept =`（線の高さ）',
