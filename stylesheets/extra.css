@@ -1,0 +1,15 @@
+/* 表のセルにも罫線を引く（Material の既定は行の区切り線だけで、
+   列の区切りがないため、授業計画のような横長の表が読みにくい） */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border: 1px solid var(--md-typeset-table-color);
+  padding: 0.5em 0.8em;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-default-fg-color--lightest);
+}

@@ -2682,6 +2682,49 @@ code span.wa { color: #8f5902; font-weight: bold; font-style: italic; }
 
 
 
+<style type="text/css">
+table.table-condensed {
+border-collapse: collapse;
+margin: 1.4em 0;
+max-width: 100%;
+border-top: 2px solid #2c3e50;
+border-bottom: 2px solid #2c3e50;
+}
+table.table-condensed > thead > tr > th,
+table.table-condensed > thead > tr > td,
+table.table-condensed > tbody > tr > th,
+table.table-condensed > tbody > tr > td,
+table.table-condensed > tfoot > tr > th,
+table.table-condensed > tfoot > tr > td {
+border: 1px solid #b9cdc8;
+padding: 0.45em 0.8em;
+vertical-align: top;
+line-height: 1.55;
+}
+table.table-condensed > thead > tr > th {
+background-color: #eaf6f3;
+border-bottom: 2px solid #18bc9c;
+font-weight: 600;
+text-align: left;
+}
+table.table-condensed > tbody > tr:nth-child(even) {
+background-color: #f7f9f9;
+}
+table.table-condensed > tbody > tr:hover {
+background-color: #eef7f5;
+}
+
+@media print {
+table.table-condensed > thead > tr > th,
+table.table-condensed > tbody > tr > th,
+table.table-condensed > tbody > tr > td {
+border: 1px solid #666 !important;
+}
+table.table-condensed > tbody > tr:nth-child(even) {
+background-color: #f2f2f2 !important;
+}
+}
+</style>
 
 
 
@@ -3066,10 +3109,13 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 <p><span class="math display">\[\chi^2 = \sum_{i=1}^{k} \frac{(O_i -
 E_i)^2}{E_i}\]</span></p>
 <p>手で計算してみます。</p>
-<p><span class="math display">\[\chi^2 = \frac{(15-10)^2 + (7-10)^2 +
-(4-10)^2 + (11-10)^2 + (6-10)^2 + (17-10)^2}{10}
-= \frac{25 + 9 + 36 + 1 + 16 + 49}{10} = \frac{136}{10} =
-13.6\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+\chi^2 &amp;= \frac{(15-10)^2 + (7-10)^2 + (4-10)^2 + (11-10)^2 +
+(6-10)^2 + (17-10)^2}{10} \\[4pt]
+&amp;= \frac{25 + 9 + 36 + 1 + 16 + 49}{10} = \frac{136}{10} = 13.6
+\end{aligned}
+\]</span></p>
 <p>Rでも同じことができます。<strong>1変数のときは，クロス表ではなく度数のベクトルをそのまま渡します。</strong></p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># 1〜6の目の観測度数</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>dice <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">11</span>, <span class="dv">6</span>, <span class="dv">17</span>)</span>

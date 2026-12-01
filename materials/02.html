@@ -2682,6 +2682,49 @@ code span.wa { color: #8f5902; font-weight: bold; font-style: italic; }
 
 
 
+<style type="text/css">
+table.table-condensed {
+border-collapse: collapse;
+margin: 1.4em 0;
+max-width: 100%;
+border-top: 2px solid #2c3e50;
+border-bottom: 2px solid #2c3e50;
+}
+table.table-condensed > thead > tr > th,
+table.table-condensed > thead > tr > td,
+table.table-condensed > tbody > tr > th,
+table.table-condensed > tbody > tr > td,
+table.table-condensed > tfoot > tr > th,
+table.table-condensed > tfoot > tr > td {
+border: 1px solid #b9cdc8;
+padding: 0.45em 0.8em;
+vertical-align: top;
+line-height: 1.55;
+}
+table.table-condensed > thead > tr > th {
+background-color: #eaf6f3;
+border-bottom: 2px solid #18bc9c;
+font-weight: 600;
+text-align: left;
+}
+table.table-condensed > tbody > tr:nth-child(even) {
+background-color: #f7f9f9;
+}
+table.table-condensed > tbody > tr:hover {
+background-color: #eef7f5;
+}
+
+@media print {
+table.table-condensed > thead > tr > th,
+table.table-condensed > tbody > tr > th,
+table.table-condensed > tbody > tr > td {
+border: 1px solid #666 !important;
+}
+table.table-condensed > tbody > tr:nth-child(even) {
+background-color: #f2f2f2 !important;
+}
+}
+</style>
 
 
 
@@ -3063,7 +3106,7 @@ int main(void) {
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e7</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">mean</span>(x))</span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.020    0.003    0.023</code></pre>
+##    0.019    0.001    0.021</code></pre>
 <p>一瞬で終わります。では，まったく同じ計算を<strong>Rのループで</strong>書いてみます。</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">system.time</span>({</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
@@ -3071,7 +3114,7 @@ int main(void) {
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  s <span class="sc">/</span> <span class="fu">length</span>(x)</span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>})</span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.279    0.002    0.281</code></pre>
+##    0.284    0.004    0.292</code></pre>
 <p>上の2つの「経過」を見比べてください。<strong>同じ計算でも，<code>mean()</code>
 のほうが明確に速く終わっています</strong>（実行環境によって数値は変わります）。</p>
 <p>理由は，<code>mean()</code>
