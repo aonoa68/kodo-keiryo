@@ -1,0 +1,60 @@
+/* ------------------------------------------------------------------
+   講義資料の共通スタイル：表の罫線
+
+   Markdown で書いた表（| ... |）には、rmarkdown の JavaScript が
+   .table .table-condensed を付ける。flatly の .table は
+   行の上に薄い横線を引くだけで、縦の区切り線がない。
+   そのため表が読みにくいので、ここでセルに罫線を引く。
+
+   Bootstrap の .table > tbody > tr > td より詳細度を高くするため、
+   > で親子をたどる書き方にしている（!important は使わない）。
+   R の出力表（df_print: paged）には .table-condensed が付かないので、
+   これまでどおりの見た目のまま。
+   ------------------------------------------------------------------ */
+
+table.table-condensed {
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  max-width: 100%;
+  border-top: 2px solid #2c3e50;
+  border-bottom: 2px solid #2c3e50;
+}
+
+table.table-condensed > thead > tr > th,
+table.table-condensed > thead > tr > td,
+table.table-condensed > tbody > tr > th,
+table.table-condensed > tbody > tr > td,
+table.table-condensed > tfoot > tr > th,
+table.table-condensed > tfoot > tr > td {
+  border: 1px solid #b9cdc8;
+  padding: 0.45em 0.8em;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+table.table-condensed > thead > tr > th {
+  background-color: #eaf6f3;
+  border-bottom: 2px solid #18bc9c;
+  font-weight: 600;
+  text-align: left;
+}
+
+table.table-condensed > tbody > tr:nth-child(even) {
+  background-color: #f7f9f9;
+}
+
+table.table-condensed > tbody > tr:hover {
+  background-color: #eef7f5;
+}
+
+/* 印刷時も罫線を残す */
+@media print {
+  table.table-condensed > thead > tr > th,
+  table.table-condensed > tbody > tr > th,
+  table.table-condensed > tbody > tr > td {
+    border: 1px solid #666 !important;
+  }
+  table.table-condensed > tbody > tr:nth-child(even) {
+    background-color: #f2f2f2 !important;
+  }
+}
