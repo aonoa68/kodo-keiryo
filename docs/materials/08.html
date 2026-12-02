@@ -3193,6 +3193,15 @@ z_y\)</span> のときだけです。これは「標準化したら完全に同�
 <li><strong>帰無仮説 H₀</strong>：母相関係数 ρ = 0（相関はない）</li>
 <li><strong>対立仮説 H₁</strong>：母相関係数 ρ ≠ 0（相関がある）</li>
 </ul>
+<blockquote>
+<p><strong>「母」相関係数とは。</strong> 手元の150本から計算した <span class="math inline">\(r\)</span> が<strong>標本</strong>の値で，
+その150本が取られてきた<strong>全体</strong>での相関が<strong>母</strong>相関係数
+<span class="math inline">\(\rho\)</span> です。 知りたいのは <span class="math inline">\(\rho\)</span> のほうです。<span class="math inline">\(r = 0.87\)</span>
+は150本を取り直せば少し違う値になるので， そのまま <span class="math inline">\(\rho = 0.87\)</span>
+とは言えません。<strong>標本の値から母集団について言おうとする</strong>のが
+推測統計で，検定はいつも母集団についての主張（ここでは <span class="math inline">\(\rho = 0\)</span>）を相手にしています。
+標本と母集団の対応は<a href="09.html#bosyudan">第9回の0節</a>に表でまとめています。</p>
+</blockquote>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># 相関の有意性検定</span></span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">cor.test</span>(iris<span class="sc">$</span>Sepal.Length, iris<span class="sc">$</span>Petal.Length)</span></code></pre></div>
 <pre><code>## 
@@ -3247,6 +3256,27 @@ sample estimates:
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong><span class="math inline">\(p\)</span> 値とは何か。</strong>
+表には「&lt; 0.05 なら有意」とだけ書きましたが，中身はこうです。</p>
+<p><span class="math inline">\(p\)</span> 値 ＝
+<strong>帰無仮説（ここでは <span class="math inline">\(\rho =
+0\)</span>）が正しいとしたら，手元に出たくらい，
+あるいはそれ以上に偏った標本が得られる確率</strong></p>
+<p><span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>
+は，「がく片と花びらの長さにまったく関係がないのに， 150本を取ったら
+<span class="math inline">\(r = 0.87\)</span>
+ほど強い値が出てしまった」ということが，
+それほど起きにくいという意味です。<strong>起きにくいことが起きたと考えるより，
+「関係がない」という前提のほうを捨てる</strong> ——
+これが「帰無仮説を<strong>棄却</strong>する」ことです。</p>
+<p>境目の 0.05 を<strong>有意水準</strong>といい，<span class="math inline">\(\alpha\)</span> で書きます。
+<strong>これは約束事で，データから出てくる数ではありません。</strong></p>
+<p>逆に，<span class="math inline">\(p\)</span>
+値は「帰無仮説が正しい確率」では<strong>ありません</strong>（正しいと仮定して計算した確率です）。
+関係の<strong>強さ</strong>も表しません（下の導出③）。
+分布の図で見る版は<a href="09.html#kikyakuiki">第9回の6節</a>にあります。</p>
+</blockquote>
 <details open>
 <summary>
 <strong>導出③</strong>：<code>cor.test()</code> の <span class="math inline">\(t\)</span> 値はどこから来るのか ――

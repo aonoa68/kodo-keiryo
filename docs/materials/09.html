@@ -3027,6 +3027,171 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 </blockquote>
 <hr />
 </div>
+<div id="terms" class="section level2">
+<h2>0. ことばの確認（第8回からの持ち越し）</h2>
+<p>第8回は遠隔オンデマンドだったので，ここで<strong>これまで説明せずに使っていたことば</strong>を
+整えておきます。今日の内容にそのまま要るものだけです。</p>
+<div id="bosyudan" class="section level3">
+<h3>標本と母集団</h3>
+<p>第8回の帰無仮説は「<strong>母</strong>相関係数 <span class="math inline">\(\rho =
+0\)</span>」でした。この「母」が付く理由です。</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>呼び名</th>
+<th>記号</th>
+<th>何か</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>手元にあるもの</td>
+<td><strong>標本</strong></td>
+<td><span class="math inline">\(r\)</span>，<span class="math inline">\(\bar{x}\)</span>，<span class="math inline">\(s\)</span></td>
+<td>いま持っているデータから計算した値</td>
+</tr>
+<tr class="even">
+<td>本当に知りたいもの</td>
+<td><strong>母集団</strong></td>
+<td><span class="math inline">\(\rho\)</span>，<span class="math inline">\(\mu\)</span>，<span class="math inline">\(\sigma\)</span></td>
+<td>そのデータが取られてきた全体での値</td>
+</tr>
+</tbody>
+</table>
+<p><code>iris</code>
+の150本は，アヤメという植物の<strong>全部</strong>ではありません。
+手元の150本で <span class="math inline">\(r = 0.87\)</span>
+が出たとして，知りたいのは
+「<strong>アヤメ全体でも，がく片と花びらの長さは一緒に長くなるのか</strong>」です。</p>
+<p>標本は取り直すたびに違う値になります。だから <span class="math inline">\(r = 0.87\)</span> がそのまま <span class="math inline">\(\rho = 0.87\)</span>
+だとは言えません。<strong>標本の値から母集団について言おうとする</strong>のが，
+第8回から始まった推測統計です。</p>
+<p>ここから先，<strong>「母」が付いた語は全部「母集団での値」</strong>という意味で出てきます。
+母平均 <span class="math inline">\(\mu\)</span>（第10回），母分散 <span class="math inline">\(\sigma^2\)</span>（第13回），母標準偏差 <span class="math inline">\(\sigma\)</span> も同じです。</p>
+</div>
+<div id="pvalue" class="section level3">
+<h3>帰無仮説と <span class="math inline">\(p\)</span> 値</h3>
+<p>第8回で <code>cor.test()</code> の出力に <code>p-value</code>
+が出てきました。
+あのときは「0.05より小さければ有意」としか書いていないので，中身をここで説明します。</p>
+<p><strong>帰無仮説は，いつも母集団についての主張です。</strong> <span class="math inline">\(\rho = 0\)</span>（相関はない），<span class="math inline">\(\mu_1 = \mu_2\)</span>（2群の平均は同じ），
+今日なら「2つのカテゴリは無関係」。いずれも<strong>全体についてそう言える</strong>という主張です。</p>
+<p><strong><span class="math inline">\(p\)</span>
+値は，その主張を一度正しいと認めたうえで計算する確率です。</strong></p>
+<blockquote>
+<p><span class="math inline">\(p\)</span> 値 ＝
+<strong>帰無仮説が正しいとしたら，手元に出たくらい，あるいはそれ以上に
+偏った標本が得られる確率</strong></p>
+</blockquote>
+<p>第8回の <code>iris</code> では <span class="math inline">\(p &lt; 2.2
+\times 10^{-16}\)</span> でした。
+「がく片と花びらの長さにまったく関係がないのに，150本を取ったら <span class="math inline">\(r = 0.87\)</span>
+ほど強い値が出てしまった」ということが，それほど起きにくい，という意味です。
+<strong>起きにくいことが起きたと考えるより，「関係がない」という前提のほうを捨てる</strong>
+—— これが「帰無仮説を<strong>棄却</strong>する」という操作です。</p>
+<p>境目の 0.05 を<strong>有意水準</strong>といい，記号 <span class="math inline">\(\alpha\)</span> で書きます。</p>
+<blockquote>
+<p><strong><span class="math inline">\(\alpha = 0.05\)</span>
+は約束事で，データから出てくる数ではありません。</strong>
+「100回のうち5回は，本当は差がないのに有意と判定してしまってもよしとする」
+という線引きを，分析する前に決めておくものです。 分野によっては .01
+を使います。</p>
+</blockquote>
+<p><strong><span class="math inline">\(p\)</span>
+値が答えていないこと</strong>も，先に押さえておきます。</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>よくある誤解</th>
+<th>実際は</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>「<span class="math inline">\(p\)</span> = .03
+だから，帰無仮説が正しい確率が3%」</td>
+<td><strong>逆です。</strong>帰無仮説を正しいと<strong>仮定して</strong>計算した確率で，仮説の確率ではありません</td>
+</tr>
+<tr class="even">
+<td>「<span class="math inline">\(p\)</span>
+が小さいほど関係が強い」</td>
+<td>強さは <span class="math inline">\(r\)</span>
+や効果量が表します。<span class="math inline">\(p\)</span>
+は件数を増やすだけでも小さくなります（第8回の導出③）</td>
+</tr>
+<tr class="odd">
+<td>「<span class="math inline">\(p\)</span> ≥ .05 だから差はない」</td>
+<td>「差があるとは言えなかった」だけです。見逃している場合もあります</td>
+</tr>
+</tbody>
+</table>
+<p>今日の6節「<a href="#kikyakuiki">棄却域から見るか，<span class="math inline">\(p\)</span> 値から見るか</a>」で， この <span class="math inline">\(p\)</span>
+値を<strong>分布の図の面積</strong>として見ます。同じ判断を別の側から見ているだけだと分かります。</p>
+</div>
+<div id="shakudo" class="section level3">
+<h3>尺度：その列は数量か，カテゴリか</h3>
+<p>今日の内容は「カテゴリデータ」ですが，<strong>何がカテゴリなのか</strong>は見た目では決まりません。</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>尺度</th>
+<th>中身</th>
+<th>例</th>
+<th>平均は</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>名義尺度</strong></td>
+<td>区別だけ。順序もない</td>
+<td>性別，学部，生存・死亡</td>
+<td>意味がない</td>
+</tr>
+<tr class="even">
+<td><strong>順序尺度</strong></td>
+<td>順序はあるが，間隔は等しくない</td>
+<td>成績の5段階，満足度の5件法</td>
+<td>原則とらない</td>
+</tr>
+<tr class="odd">
+<td><strong>間隔尺度・比率尺度</strong>（数量）</td>
+<td>間隔が等しく，足し引きできる</td>
+<td>身長，点数，燃費</td>
+<td>意味がある</td>
+</tr>
+</tbody>
+</table>
+<p>上の2つが<strong>カテゴリデータ</strong>で，今日の対象です。</p>
+<blockquote>
+<p><strong>数字で書かれていてもカテゴリのことがあります。</strong>
+シリンダー数（4・6・8），学年（1・2・3），組番号（1組・2組）はどれも名義尺度です。
+「シリンダー数の平均 6.19」に意味はありません。</p>
+<p>Rはこれを見分けられないので，<strong>こちらが <code>factor()</code>
+で教える</strong>必要があります。
+第7回のテストで箱ひげ図の箱が1つになった人がいたのは，これが理由です。
+第13回の分散分析で <code>aov(hp ~ cyl)</code> と書くと，Rは 4・6・8
+を数量として扱い， <strong>群の比較になりません。</strong></p>
+</blockquote>
+<hr />
+</div>
+</div>
 <div id="カテゴリデータとは" class="section level2">
 <h2>1. カテゴリデータとは</h2>
 <div id="今日の位置づけ" class="section level3">
@@ -3083,7 +3248,7 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 一方，帰無仮説やp値の枠組みは1学期に学んだとおりで，そこは変わりません。</p>
 </blockquote>
 <hr />
-<p><strong>カテゴリデータ（名義・順序尺度）</strong>：数値ではなく，グループや分類を表すデータ</p>
+<p><strong>カテゴリデータ（名義尺度・順序尺度。<a href="#shakudo">0節の表</a>）</strong>：数値ではなく，グループや分類を表すデータ</p>
 <table>
 <thead>
 <tr class="header">
@@ -3560,7 +3725,7 @@ X-squared = 454.5, df = 1, p-value &lt; 2.2e-16</code></pre>
 以外の表では，そもそも適用されません。</strong></p>
 </blockquote>
 </div>
-<div id="棄却域から見るかp値から見るか" class="section level3">
+<div id="kikyakuiki" class="section level3">
 <h3>棄却域から見るか，p値から見るか</h3>
 <p><span class="math inline">\(p &lt; .05\)</span>
 で棄却する，という手続きには<strong>もう一つの言い方</strong>があります。
@@ -3719,6 +3884,15 @@ X-squared = 454.5, df = 1, p-value &lt; 2.2e-16</code></pre>
 ##   3rd    4.89  -4.89
 ##   Crew   6.87  -6.87</code></pre>
 <p>残差が<strong>正</strong>なら期待より多い，<strong>負</strong>なら期待より少ないことを表します。絶対値がおおむね2を超えるセルに注目します。</p>
+<blockquote>
+<p><strong>「調整済み」は何を調整したのか。</strong> 素の残差（観測度数
+− 期待度数）は，
+<strong>期待度数の大きいセルほど大きく出ます。</strong>10人のセルで3人ずれるのと，
+1000人のセルで3人ずれるのを，同じ3として比べることはできません。
+そこで<strong>セルごとのばらつきで割って大きさをそろえた</strong>のが調整済み残差です。
+<span class="math inline">\(\pm 2\)</span>
+という同じ目安をどの表のどのセルにも使えるのは，この調整のおかげです。</p>
+</blockquote>
 <p>この表では1等が生存側に大きく正，3等と乗員が生存側に負で，「等級が高いほど生存しやすかった」という中身まで読み取れます。<strong>検定は「関連の有無」しか教えてくれません。中身は残差を見て初めて分かります。</strong></p>
 <hr />
 </div>

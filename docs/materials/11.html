@@ -2902,7 +2902,7 @@ border-radius: 0px;
 <li>対応のあるt検定を Rで実行し，解釈できる</li>
 <li>ワイド形式・ロング形式を変換できる（<code>pivot_longer()</code> /
 <code>pivot_wider()</code>）</li>
-<li><strong>発展</strong>：対応を取るとなぜ検出力が上がるのかを，式で説明できる</li>
+<li><strong>発展</strong>：対応を取るとなぜ<strong>検出力</strong>（本当にある差を見逃さない力）が上がるのかを，式で説明できる</li>
 </ol>
 <hr />
 </div>
@@ -3275,8 +3275,13 @@ n)\]</span></p>
 </tbody>
 </table>
 <blockquote>
-<p>対応のある分析の方が一般的に検出力が高い（個人差を除去できるため）。
-データ構造を正しく理解して，適切な分析を選ぶことが重要。</p>
+<p><strong>検出力</strong>とは，<strong>本当に差があるときに，それを「有意」と判定できる確率</strong>です。
+上の表では，同じ15人の同じ数値なのに，対応ありだけが有意になりました。
+対応なしで分析した側は，<strong>本当にある差を見逃した</strong>ことになります。
+対応のある分析のほうが一般に検出力が高いのは，個人差を取り除けるからです（導出②）。</p>
+<p>第13回以降でも「ボンフェローニより検出力が高い」といった言い方が出てきます。
+いずれも<strong>差を見逃しにくい</strong>という意味です。</p>
+<p>データ構造を正しく理解して，適切な分析を選ぶことが重要です。</p>
 </blockquote>
 <details open>
 <summary>
@@ -3285,7 +3290,7 @@ n)\]</span></p>
 <p>上の2つの結果を見比べてください。<strong>まったく同じデータ</strong>なのに，対応のある検定では
 <span class="math inline">\(p = 0.0028\)</span>，対応なしでは <span class="math inline">\(p = 0.092\)</span>
 です。片方は有意，もう片方は有意になりません。何が起きたのでしょうか。</p>
-<p>鍵は差の分散です。2つの確率変数の差の分散は，一般に次の式で書けます。</p>
+<p>鍵は差の分散です。2つの<strong>確率変数</strong>（測り直すたびに値が変わる量。ここでは「前の値」と「後の値」）の差の分散は，一般に次の式で書けます。</p>
 <p><span class="math display">\[\mathrm{Var}[X - Y] = \mathrm{Var}[X] +
 \mathrm{Var}[Y] - 2\,\mathrm{Cov}[X, Y]\]</span></p>
 <p>第10回では2群が独立だったので <span class="math inline">\(\mathrm{Cov} = 0\)</span>

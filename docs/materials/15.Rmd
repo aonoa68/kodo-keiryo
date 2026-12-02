@@ -141,7 +141,7 @@ data <- read_csv("my_data.csv")
 # 2. データを整形する
 data_clean <- data |>
   filter(!is.na(score)) |>
-  mutate(score_z = scale(score)) |>
+  mutate(score_z = scale(score)) |>          # 標準化（第8回の導出②）
   arrange(group, desc(score))
 
 # 3. グループ別に集計する

@@ -2946,7 +2946,7 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 回の検定が互いに独立なとき</strong>だけです。</p>
 <p><span class="math display">\[P(k\text{回とも偽陽性なし}) =
 (1-\alpha)^k\]</span></p>
-<p>求めたいのは「少なくとも1回は偽陽性」の確率なので，余事象を取ります。</p>
+<p>求めたいのは「少なくとも1回は偽陽性」の確率です。これは「1回も偽陽性が出ない」の<strong>裏返し</strong>（<strong>余事象</strong>）なので，全体の1から引けば求まります。</p>
 <p><span class="math display">\[P(\text{少なくとも1回偽陽性}) = 1 -
 (1-\alpha)^k\]</span></p>
 <p><span class="math inline">\(\alpha = 0.05\)</span>，<span class="math inline">\(k = 3\)</span> を入れると <span class="math inline">\((0.95)^3 = 0.857375\)</span> なので <span class="math inline">\(1 - 0.857375 = 0.142625\)</span>，つまり約 <span class="math inline">\(14.3\%\)</span> です。</p>
@@ -2991,7 +2991,8 @@ A対C は，どちらも A
 を付けてあるので，<strong>手元で実行しても上とまったく同じ数値</strong>になります（<code>set.seed()</code>
 については第11回）。</p>
 </blockquote>
-<p><strong>使った数学</strong>：余事象の確率と，独立な事象の積。掛け算をした瞬間に独立を仮定しています。</p>
+<p><strong>使った数学</strong>：余事象（「〜でない」の確率は 1
+から引く）と，独立な事象の積。掛け算をした瞬間に独立を仮定しています。</p>
 </details>
 </div>
 <div id="解決策分散分析anova" class="section level3">
@@ -3112,6 +3113,16 @@ SS_{群間}\]</span></p>
 μ₃ = …）</li>
 <li><strong>対立仮説 H₁</strong>：少なくとも1組の群で平均が異なる</li>
 </ul>
+<blockquote>
+<p><strong>「主効果」という言い方。</strong>
+報告では「<strong>種の主効果が有意であった</strong>」と書きます。
+「主効果」は，<strong>いま比べている要因（ここでは種）そのものによる差</strong>のことです。</p>
+<p>「主」が付くのは，要因を2つ同時に扱う分析（二元配置分散分析）があるからです。
+そちらでは，2つの要因それぞれの効果（主効果）と，
+組み合わせで初めて生じる効果（交互作用）を分けて見ます。
+<strong>この授業で扱うのは要因が1つの一元配置だけ</strong>なので，
+「種の主効果が有意」は「<strong>種によって平均が違う</strong>」と同じ意味に読んでください。</p>
+</blockquote>
 <hr />
 </div>
 </div>
