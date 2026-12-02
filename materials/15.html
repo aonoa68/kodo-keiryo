@@ -3059,7 +3059,7 @@ border-radius: 0px;
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co"># 2. データを整形する</span></span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>data_clean <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
 <span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(score)) <span class="sc">|&gt;</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">score_z =</span> <span class="fu">scale</span>(score)) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">score_z =</span> <span class="fu">scale</span>(score)) <span class="sc">|&gt;</span>          <span class="co"># 標準化（第8回の導出②）</span></span>
 <span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  <span class="fu">arrange</span>(group, <span class="fu">desc</span>(score))</span>
 <span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a></span>
 <span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co"># 3. グループ別に集計する</span></span>
