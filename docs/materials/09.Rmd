@@ -498,10 +498,67 @@ chisq.test(dice)
 足しているものがすべて 0 以上です。そして **$O$ と $E$ が全部一致したときだけ 0** になり，
 離れるほど大きくなります。つまり $\chi^2$ は「理論からの隔たり」そのものを測った数です。
 
+図で見ます。まず，観測度数 $O$ と期待度数 $E$ の並びです。
+
+```{r echo=FALSE, fig.height=3.0}
+# 観測度数（さっきのサイコロ）と，期待度数（どの目も10回）を並べる
+dA <- data.frame(
+  目   = factor(rep(1:6, 2)),
+  種類 = factor(rep(c("観測度数 O", "期待度数 E"), each = 6),
+                levels = c("観測度数 O", "期待度数 E")),
+  度数 = c(c(15, 7, 4, 11, 6, 17), rep(10, 6)))
+
+ggplot(dA, aes(x = 目, y = 度数, fill = 種類)) +
+  geom_col(position = "dodge", width = 0.7) +
+  scale_fill_manual(values = c("steelblue", "grey70")) +
+  labs(title = "観測度数と期待度数", x = "出た目", y = "回数", fill = NULL) +
+  theme_bw()
+```
+
+次に，**各目が $\chi^2$ にいくら足しているか**，つまり $(O-E)^2/E$ です。
+
+```{r echo=FALSE, fig.height=2.9}
+dB <- data.frame(目 = factor(1:6), 寄与 = (c(15, 7, 4, 11, 6, 17) - 10)^2 / 10)
+
+ggplot(dB, aes(x = 目, y = 寄与)) +
+  geom_col(fill = "tomato", alpha = 0.8, width = 0.7) +
+  geom_text(aes(label = 寄与), vjust = -0.4, size = 3.4) +
+  labs(title = "各目が χ² に足している分（合計 13.6）",
+       x = "出た目", y = "(O − E)² / E") +
+  expand_limits(y = 5.6) +
+  theme_bw()
+```
+
+**どの棒も下に伸びません。**4の目は11回で期待の10回に近いので 0.1 とほぼ0，
+6の目は17回と離れているので 4.9。この6本を足したものが $\chi^2 = 13.6$ です。
+「多すぎた」目も「少なすぎた」目も，二乗した時点で同じように**正の寄与**になります。
+
 **2つめ。だから，分布の右側だけを見ます。** t検定では「平均が大きい側」と「小さい側」の
 両方を考えましたが，カイ二乗検定にその区別はありません。$\chi^2$ が小さいのは
 「ズレが小さい」という意味で，それは帰無仮説と矛盾しないほうの話です。
 **片側しか見ないのは，検定が片側だから**ではなく，**統計量が片側しか動かないから**です。
+
+```{r echo=FALSE, fig.height=3.0, fig.width=8}
+x1 <- seq(-4, 4, length.out = 400)
+x2 <- seq(0, 20, length.out = 400)
+lv <- c("t分布（自由度30）：左右どちらにも動く",
+        "カイ二乗分布（自由度5）：0以上しか取らない")
+d1 <- data.frame(x = x1, y = dt(x1, 30),      分布 = factor(lv[1], levels = lv))
+d2 <- data.frame(x = x2, y = dchisq(x2, 5),   分布 = factor(lv[2], levels = lv))
+
+ggplot(rbind(d1, d2), aes(x, y)) +
+  geom_area(data = subset(d1, x <= qt(.025, 30)), fill = "tomato", alpha = .7) +
+  geom_area(data = subset(d1, x >= qt(.975, 30)), fill = "tomato", alpha = .7) +
+  geom_area(data = subset(d2, x >= qchisq(.95, 5)), fill = "tomato", alpha = .7) +
+  geom_line(linewidth = 0.7) +
+  facet_wrap(~ 分布, scales = "free_x") +
+  labs(title = "棄却域（赤）を取る場所", x = "統計量の値", y = "密度") +
+  theme_bw()
+```
+
+左は0を中心に左右へ動くので，端を**両側**から5%取ります。
+右は0より左に行きようがないので，取れるのは**右だけ**です。
+同じ5%でも，取る場所が違います。この右の図は，6節でもう一度，臨界値つきで出てきます。
 
 **3つめ。自由度は $k - 1 = 5$ です。** 合計が60に固定されているので，
 1〜5の目の度数を決めた時点で，6の目は $60$ からの引き算で決まります。
@@ -524,13 +581,23 @@ chisq.test(dice)
 次の2つの表を見てください。
 
 ```{r}
+# matrix() は，数値を行列（表）の形に並べる関数。
+#   c(16, 4, 10, 10) … 中身の4つの数
+#   nrow = 2         … 2行にする（列数は自動で2になる）
+#   byrow = TRUE     … 横に詰める。16, 4 が1行目、10, 10 が2行目。
+#                      これを書かないと縦に詰められ，中身が入れ替わってしまう
+#   dimnames = list(行の名前, 列の名前) … 行と列に名前を付ける
 small <- matrix(c(16, 4, 10, 10), nrow = 2, byrow = TRUE,
                 dimnames = list(c("A群", "B群"), c("はい", "いいえ")))
-small
+
+small   # A群は 16対4、B群は 10対10
 ```
 
 ```{r}
-# 行ごとの割合
+# 度数のままでは行どうしを比べにくいので，行ごとの割合に直す
+#   prop.table(small, margin = 1) … 行ごとに合計が 1 になるよう割る
+#   * 100                         … 1 を 100% にする
+#   round(..., 1)                 … 小数第1位まで
 round(prop.table(small, margin = 1) * 100, 1)
 ```
 
@@ -790,9 +857,11 @@ c(臨界値 = qchisq(0.95, df = 1),
 目安は「**期待度数が5未満のセルが全体の20%を超えないこと**」です。満たさない場合，Rは警告を出します。
 
 ```{r, warning=TRUE}
+# 上と同じ作り方で，人数の少ない2×2の表を作る（合計20人）
 sparse <- matrix(c(8, 2, 3, 7), nrow = 2, byrow = TRUE,
                  dimnames = list(c("A群", "B群"), c("はい", "いいえ")))
-chisq.test(sparse)
+
+chisq.test(sparse)   # 警告が出る
 ```
 
 期待度数を確認してみます。
