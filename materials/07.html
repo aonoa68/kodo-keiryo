@@ -3026,38 +3026,447 @@ border-radius: 0px;
 </div>
 <div id="習熟度確認テスト第1回" class="section level2">
 <h2>習熟度確認テスト（第1回）</h2>
-<p><strong>問題は授業当日に配布します。</strong></p>
-<p>この回は前半が復習，後半が習熟度確認テストです。 テストは RStudio
-で実際にデータを分析し，作成した <code>.R</code>
-スクリプトを提出する形式で行います。
-出題範囲は，上の復習部分で扱った内容です。</p>
-<blockquote>
-<p><strong>当日までに，次の2つを済ませておいてください。</strong></p>
+<p><strong>実施：2026年11月27日（金）／ 100点満点</strong></p>
+<p>最終締切（12月3日 23:59）を過ぎたので，問題と解答例を掲載します。
+<strong>自分の点とコメントは，ELMSのこの課題のページで見られます。</strong></p>
+<div id="全体の結果" class="section level3">
+<h3>全体の結果</h3>
+<p>下の数値は，11月27日の時点で採点を終えた32名分です。
+締切後に提出された分は，別に採点してELMSに入れます。</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>平均</td>
+<td>91.5点</td>
+</tr>
+<tr class="even">
+<td>中央値</td>
+<td>96.5点</td>
+</tr>
+<tr class="odd">
+<td>90点以上</td>
+<td>24名</td>
+</tr>
+</tbody>
+</table>
+<p>課題ごとの平均は，課題1が14.1/15，課題2が28.0/30，課題3が23.7/25，
+課題4が17.9/20，課題5が7.8/10でした。
+<strong>いちばん差がついたのは課題4（<code>factor()</code>）と課題5（記述）です。</strong></p>
+<hr />
+</div>
+<div id="問題" class="section level3">
+<h3>問題</h3>
+<div id="課題1データの読み込みと確認15点" class="section level4">
+<h4>課題1：データの読み込みと確認（15点）</h4>
+<p>配布された <code>test1_taiki.csv</code>
+を読み込み，中身を確認してください。</p>
 <ol style="list-style-type: decimal">
-<li><strong>プロジェクトフォルダを用意しておく</strong>（<a href="03.html#%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%BF%9D%E5%AD%98%E5%85%88%E3%81%A8%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88">第3回の0-1</a>）。
-<strong>当日，CSVファイルを1つ配布します。</strong>
-それを読み込む問題が出ます</li>
-<li><strong><code>library(tidyverse)</code>
-が通ることを確認しておく</strong>。当日その場で
-<code>install.packages()</code> から始めると，時間が足りません</li>
+<li>ファイルを読み込んで，変数に入れてください</li>
+<li>先頭の数行を表示してください</li>
+<li>各列のデータ型と構造を表示してください</li>
+<li>基本統計量を表示してください</li>
 </ol>
-<p>ファイルの読み込みでつまずいた場合でも，<strong>他の問題は組み込みデータで解けます。</strong>
-手が止まったままにならないよう，当日の冒頭で代替のしかたを案内します。</p>
-</blockquote>
 <blockquote>
-<p>問題と解答例は，<strong>12月4日（金）</strong>にこのページへ掲載します（テストの1週間後，第9回の日）。
-当日どうしても都合がつかない人のために，<strong>12月3日（木）23:59
-まで</strong>提出を受け付けるためです。</p>
+<p>このファイルは <strong>Windows版のExcelで保存されたCSV</strong>
+です。列名は日本語です。 そのまま読み込むとうまくいきません。</p>
+</blockquote>
+</div>
+<div id="課題2データ加工30点" class="section level4">
+<h4>課題2：データ加工（30点）</h4>
+<p><code>mtcars</code>
+を使い，<strong>1つのパイプでつなげて</strong>次の処理をしてください。</p>
+<ol style="list-style-type: decimal">
+<li>シリンダー数（<code>cyl</code>）が <strong>4 または 6</strong>
+の車だけを残す</li>
+<li><code>mpg</code>・<code>cyl</code>・<code>hp</code>・<code>wt</code>
+の4列だけにする</li>
+<li><code>mpg</code> を km/L に換算した列 <code>mpg_km</code>
+を作る（<code>mpg × 1.60934</code>）</li>
+<li><code>mpg_km</code> の<strong>大きい順</strong>に並べ替える</li>
+<li>上位10行を表示する</li>
+</ol>
+</div>
+<div id="課題3グループ別集計25点" class="section level4">
+<h4>課題3：グループ別集計（25点）</h4>
+<p><code>mtcars</code>
+を使い，<strong>シリンダー数（<code>cyl</code>）ごとに</strong>次の4つを計算してください。</p>
+<table>
+<thead>
+<tr class="header">
+<th>列名</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n</code></td>
+<td>そのグループの台数</td>
+</tr>
+<tr class="even">
+<td><code>mean_mpg</code></td>
+<td>燃費の平均</td>
+</tr>
+<tr class="odd">
+<td><code>sd_mpg</code></td>
+<td>燃費の標準偏差</td>
+</tr>
+<tr class="even">
+<td><code>mean_hp</code></td>
+<td>馬力の平均</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="課題4グラフの作成20点" class="section level4">
+<h4>課題4：グラフの作成（20点）</h4>
+<p><code>mtcars</code>
+を使い，<strong>シリンダー数ごとの燃費の分布</strong>を箱ひげ図で描いてください。</p>
+<ul>
+<li>x 軸：シリンダー数，y 軸：燃費（<code>mpg</code>）</li>
+<li>シリンダー数ごとに<strong>色を塗り分ける</strong></li>
+<li>タイトル：<code>シリンダー数ごとの燃費分布</code></li>
+<li>x 軸ラベル：<code>シリンダー数</code>／ y
+軸ラベル：<code>燃費（mpg）</code></li>
+<li>背景は白地に枠線，<strong>凡例は消す</strong></li>
+</ul>
+<blockquote>
+<p><code>cyl</code> は数値の列です。そのまま x
+軸に置くと，箱が1つになってしまいます。</p>
+</blockquote>
+</div>
+<div id="課題5結果の説明10点" class="section level4">
+<h4>課題5：結果の説明（10点）</h4>
+<p><strong>コードではなく文章で答えてください。</strong></p>
+<p><strong>問1（5点）</strong>　課題1のファイルを，文字コードを指定せずに読み込むと何が起きますか。
+<strong>なぜそうなるのか</strong>と，<strong>どう対処したか</strong>もあわせて書いてください。</p>
+<p><strong>問2（5点）</strong>　課題1のデータで，<code>オゾン</code>
+の平均をそのまま計算すると <code>NA</code> になります。</p>
+<ul>
+<li>なぜ <code>NA</code> になるのですか</li>
+<li>どう対処しますか</li>
+<li>このデータの件数をレポートに書くとき，<strong>153 と 116
+のどちらを書くべきですか。</strong>その理由も書いてください</li>
+</ul>
+<hr />
+</div>
+</div>
+<div id="解答例" class="section level3">
+<h3>解答例</h3>
+<p><strong>動けば書き方は自由</strong>という方針なので，これは「一例」です。
+<code>|&gt;</code> でも <code>%&gt;%</code> でも，<code>dplyr</code>
+でも <code>base</code> R でも構いません。</p>
+<div id="課題1" class="section level4">
+<h4>課題1</h4>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;test1_taiki.csv&quot;</span>, <span class="at">locale =</span> <span class="fu">locale</span>(<span class="at">encoding =</span> <span class="st">&quot;CP932&quot;</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">head</span>(d)      <span class="co"># 先頭6行</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">str</span>(d)       <span class="co"># 各列のデータ型と構造（glimpse(d) でも可）</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="fu">summary</span>(d)   <span class="co"># 基本統計量</span></span></code></pre></div>
+<p><strong>なぜ <code>locale =</code>
+が必要か。</strong>CSVは「文字をどの番号で表すか」の対応表（文字コード）を
+持たないただのテキストです。Windows版Excelは
+<strong>CP932</strong>（Shift_JIS系）で書き出しますが，
+<code>read_csv()</code> は <strong>UTF-8</strong>
+だと思って読みます。同じ番号に別の文字が割り当たるので，
+列名が読めない記号になり，表示しようとした時点で
+<code>&#39;&lt;8c&gt;&lt;8e&gt;&#39; に不正なマルチバイト文字があります</code>
+で止まります。 <strong>「どの対応表で書かれているか」を教えてやるのが
+<code>locale =</code></strong> です。</p>
+<p><code>read.csv(&quot;test1_taiki.csv&quot;, fileEncoding = &quot;CP932&quot;)</code>
+でも同じことができます。</p>
+<blockquote>
+<p><strong>よくあった間違い</strong></p>
+<ul>
+<li><strong><code>locale =</code>
+を付けず，ファイル側をUTF-8やxlsxに変換して対処した … 4名。</strong>
+読めてはいるので部分点にしましたが，<strong>配布ファイルのままでは動かないスクリプト</strong>に
+なっています。データは触らず，読み込み側で指定するほうが安全です</li>
+<li>文字コードの指定も説明もなかった … 1名</li>
+</ul>
+</blockquote>
+</div>
+<div id="課題2" class="section level4">
+<h4>課題2</h4>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>mtcars <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">filter</span>(cyl <span class="sc">==</span> <span class="dv">4</span> <span class="sc">|</span> cyl <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="fu">select</span>(mpg, cyl, hp, wt) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mpg_km =</span> mpg <span class="sc">*</span> <span class="fl">1.60934</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mpg_km)) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div>
+<p><strong><code>filter()</code> の「または」は <code>|</code>
+です。</strong>ここが今回いちばん間を取られたところでした。
+下の3つは<strong>どれもエラーになりません。</strong>黙って違う答えを出します。</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>書き方</th>
+<th>実際に起きること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>filter(cyl == 4, cyl == 6)</code></td>
+<td>カンマは「かつ」。4でも6でもある車は無いので
+<strong>0行</strong></td>
+</tr>
+<tr class="even">
+<td><code>filter(cyl == 4 | 6)</code></td>
+<td><code>6</code>
+単独が「真」と解釈され，<strong>フィルタが効かない（32行）</strong></td>
+</tr>
+<tr class="odd">
+<td><code>filter(cyl == c(4, 6))</code></td>
+<td>1行目を4と，2行目を6と，交互に照合する。<strong>10行</strong>（正しくは18行）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>エラーが出ないことが，いちばん危ないところです。</strong>
+<code>filter()</code> を書いたら，<strong><code>nrow()</code>
+で行数が思ったとおりか</strong>を必ず確かめてください
+（ここでは18行）。</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>mtcars <span class="sc">|&gt;</span> <span class="fu">filter</span>(cyl <span class="sc">==</span> <span class="dv">4</span> <span class="sc">|</span> cyl <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()</span></code></pre></div>
+<blockquote>
+<p><strong>よくあった間違い</strong></p>
+<ul>
+<li>上の3つの書き方 … 4名</li>
+<li>パイプが1本につながっていない／途中で <code>select(mpg)</code>
+を挟んで最終の列が違う … 4名</li>
+</ul>
+</blockquote>
+</div>
+<div id="課題3" class="section level4">
+<h4>課題3</h4>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>mtcars <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">group_by</span>(cyl) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>    <span class="at">mean_mpg =</span> <span class="fu">mean</span>(mpg),</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>    <span class="at">sd_mpg   =</span> <span class="fu">sd</span>(mpg),</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    <span class="at">mean_hp  =</span> <span class="fu">mean</span>(hp)</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  )</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="right">cyl</th>
+<th align="right">n</th>
+<th align="right">mean_mpg</th>
+<th align="right">sd_mpg</th>
+<th align="right">mean_hp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">4</td>
+<td align="right">11</td>
+<td align="right">26.66</td>
+<td align="right">4.51</td>
+<td align="right">82.6</td>
+</tr>
+<tr class="even">
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">19.74</td>
+<td align="right">1.45</td>
+<td align="right">122.3</td>
+</tr>
+<tr class="odd">
+<td align="right">8</td>
+<td align="right">14</td>
+<td align="right">15.10</td>
+<td align="right">2.56</td>
+<td align="right">209.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ここは全体でよくできていました</strong>（29名が満点）。
+<code>n = n()</code> を <code>n = count()</code>
+と書いた例がありましたが，<code>count()</code> は
+<code>group_by()</code> + <code>summarise()</code>
+をまとめた<strong>単独で使う関数</strong>なので，
+<code>summarise()</code> の中には入れません。</p>
+<p><strong>列名は指定どおりに。</strong><code>n</code> を
+<code>台数</code> にした例がありました。
+集計の中身は合っていても，<strong>指定された列名で出すところまでが課題です。</strong></p>
+</div>
+<div id="課題4" class="section level4">
+<h4>課題4</h4>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> mtcars, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(cyl), <span class="at">y =</span> mpg, <span class="at">fill =</span> <span class="fu">factor</span>(cyl))) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;シリンダー数ごとの燃費分布&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;シリンダー数&quot;</span>, <span class="at">y =</span> <span class="st">&quot;燃費（mpg）&quot;</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><strong><code>factor()</code>
+が今回の要点です。</strong><code>cyl</code> は 4・6・8
+という<strong>数値</strong>の列なので， そのまま x 軸に置くと ggplot
+は「4から8まで連続する量」として扱い，
+<strong>箱が1つ</strong>になってしまいます。<code>factor()</code>
+で囲むと「4・6・8という3つのラベル」に なり，箱が3つ並びます。</p>
+<blockquote>
+<p><strong>連続量なのかカテゴリなのかは，数字の見た目では決まりません。</strong>
+シリンダー数・学年・組番号は，数字で書かれていてもカテゴリです。
+<strong>今日のカイ二乗検定は，まさにこのカテゴリデータを扱う回です。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>間違い</th>
+<th>何が起きるか</th>
+<th align="right">人数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>factor()</code> 落ち（<code>x = cyl</code>）</td>
+<td>箱が1つになる</td>
+<td align="right">2名</td>
+</tr>
+<tr class="even">
+<td><code>group = cyl</code></td>
+<td>箱は3つになるが，x軸は連続量のまま</td>
+<td align="right">1名</td>
+</tr>
+<tr class="odd">
+<td><code>aes(X = ...)</code> と大文字</td>
+<td>x軸が空になり箱が1つ</td>
+<td align="right">1名</td>
+</tr>
+<tr class="even">
+<td><code>fill = cyl</code>（連続量）</td>
+<td>塗り分けではなくグラデーションになる</td>
+<td align="right">2名</td>
+</tr>
+<tr class="odd">
+<td><code>color = cyl</code></td>
+<td>枠線の色が変わるだけで，塗り分けにならない</td>
+<td align="right">2名</td>
+</tr>
+<tr class="even">
+<td><code>theme_classic()</code></td>
+<td>枠線が出ない（指定は「白地に枠線」）</td>
+<td align="right">4名</td>
+</tr>
+<tr class="odd">
+<td>凡例を消していない</td>
+<td></td>
+<td align="right">2名</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>fill</code> は塗り，<code>color</code>
+は線。</strong>箱ひげ図や棒グラフの「塗り分け」は <code>fill</code>
+です。</p>
+</div>
+<div id="課題5" class="section level4">
+<h4>課題5</h4>
+<p><strong>問1</strong>　3つを書けていれば満点です。</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>要素</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>何が起きるか</td>
+<td>列名が読めない記号になる／エラーで止まる</td>
+</tr>
+<tr class="even">
+<td><strong>なぜ</strong></td>
+<td>ファイルは <strong>CP932</strong>
+で書かれているが，<code>read_csv()</code> は <strong>UTF-8</strong>
+を前提にしている</td>
+</tr>
+<tr class="odd">
+<td>どう対処したか</td>
+<td><code>locale = locale(encoding = &quot;CP932&quot;)</code>
+を指定した（または保存時にUTF-8にした）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>「文字化けした」だけでは1点です。</strong>7名が，何が起きたかは書けていたのに
+<strong>なぜそうなるか</strong>に触れていませんでした。原因が言えて初めて，次に別のファイルで
+同じことが起きたときに自分で直せます。
+<strong>原因・対処・（件数）の三点セットで書く</strong>のが，この授業の記述問題の型です。</p>
+</blockquote>
+<p><strong>問2</strong>　こちらも3つです。</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>要素</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>なぜ <code>NA</code> か</td>
+<td>欠損が1つでも混ざると，合計も平均も「分からない」になる。<strong>Rは勝手に無視しない</strong></td>
+</tr>
+<tr class="even">
+<td>対処</td>
+<td><code>mean(オゾン, na.rm = TRUE)</code> で欠損を除いて計算する</td>
+</tr>
+<tr class="odd">
+<td>153 と 116 のどちらか</td>
+<td><strong>116。</strong>平均の計算に実際に使われた件数だから。153は欠損を含む全行数</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(d<span class="sc">$</span>オゾン))                  <span class="co"># 37（欠損の数）</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">nrow</span>(d)                               <span class="co"># 153（全行数）</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(d<span class="sc">$</span>オゾン))                 <span class="co"># 116（計算に使われた件数）</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="fu">mean</span>(d<span class="sc">$</span>オゾン, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)          <span class="co"># 42.13</span></span></code></pre></div>
+<blockquote>
+<p><strong><code>NA</code>
+が返るのは，Rの親切です。</strong>欠損を黙って飛ばして平均を出すと，
+「153件の平均」のつもりで「116件の平均」を報告してしまいます。
+<code>na.rm = TRUE</code>
+は「欠損を除いてよい」と<strong>こちらが明示的に許可する</strong>書き方で，
+だからこそ，<strong>除いた結果の件数（116）を一緒に報告する</strong>責任が生まれます。</p>
+<p>「153」と答えた場合でも，<strong>全行数は153・平均に使われたのは116と区別して
+説明できていれば満点</strong>にしています。報告の仕方は分野によって幅がありますが，
+<strong>区別がついているか</strong>が見たいところです。</p>
+<p><strong>問2が白紙だった人が7名</strong>いました。コードは書けているのに，ここだけ空いています。
+第13回のテスト3は記述が30点あります。<strong>出力から数値を引いて文にする</strong>練習を，
+毎回の演習で意識してみてください。</p>
 </blockquote>
 <hr />
 </div>
+</div>
+<div id="配布ファイルについて" class="section level3">
+<h3>配布ファイルについて</h3>
+<p><code>test1_taiki.csv</code> の中身は，R組み込みの
+<code>airquality</code>（ニューヨークの大気データ，
+1973年5〜9月，153日分）の列名を日本語にし，CP932で保存したものです。
+<code>オゾン</code> に37件，<code>日射量</code>
+に7件の欠損があります。</p>
+<p>ファイルが読めずに <code>airquality</code>
+で解いた人が2名いました。<strong>救済措置の対象</strong>として，
+読み込みの点以外は通常どおり採点しています。</p>
+<hr />
+</div>
+</div>
 <div id="提出方法" class="section level2">
 <h2>提出方法</h2>
-<ul>
-<li>作成した R スクリプト（<code>.R</code> ファイル）を保存する</li>
-<li>ファイル名：<code>習熟度確認1_学籍番号.R</code></li>
-<li>提出先：授業内で案内します</li>
-</ul>
+<p><strong>このテストの提出は終了しました</strong>（最終締切
+2026年12月3日 23:59）。
+点とフィードバックコメントは，ELMSのこの課題のページで確認できます。</p>
 <hr />
 </div>
 <div id="この回で使った関数" class="section level2">
