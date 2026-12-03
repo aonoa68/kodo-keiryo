@@ -3335,8 +3335,8 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 </tbody>
 </table>
 <p><strong>もう一つの見方。</strong>
-第7回で「割合の区間推定」をやりました。その続きとして，
-「2つのグループで割合が等しいか」を検定したいとします。実はそれは，
+「2つのグループで割合が等しいか」を調べたい，という場面があります。
+たとえば「男性と女性で，ある商品を買った人の割合が違うか」。実はそれは，
 <strong>今日やるカイ二乗検定の特別な場合</strong>です。2×2 の表に対して
 <code>prop.test()</code> と <code>chisq.test()</code>
 を実行すると，カイ二乗統計量もp値も<strong>完全に同じ値</strong>が返ります。</p>
@@ -3907,14 +3907,17 @@ X-squared = 454.5, df = 1, p-value &lt; 2.2e-16</code></pre>
 <blockquote>
 <p><strong>自由度1のときの臨界値は <span class="math inline">\(3.841\)</span> です。</strong>
 この数の平方根を取ると <span class="math inline">\(1.96\)</span>
-になります。 第7回の区間推定で出てきた <span class="math inline">\(1.96\)</span> と同じ数です。偶然ではなく，
-自由度1のカイ二乗分布は「標準正規分布に従う値を二乗したもの」の分布だからです。
-2×2
+になります。 <span class="math inline">\(1.96\)</span>
+は，<strong>標準正規分布の真ん中95%を切り取る値</strong>です（両側に
+2.5% ずつ残ります）。 偶然ではなく，自由度1のカイ二乗分布は
+「標準正規分布に従う値を二乗したもの」の分布だからです。 2×2
 の表のカイ二乗検定が「割合の差の検定」と一致するのは，ここでつながっています。</p>
 </blockquote>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">c</span>(臨界値 <span class="ot">=</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>), その平方根 <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>)))</span></code></pre></div>
-<pre><code>##     臨界値 その平方根 
-##   3.841459   1.959964</code></pre>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">c</span>(臨界値 <span class="ot">=</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>),</span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>  その平方根 <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>)),</span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>  正規分布の境目 <span class="ot">=</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>))   <span class="co"># 標準正規分布で真ん中95%を切る値</span></span></code></pre></div>
+<pre><code>##         臨界値     その平方根 正規分布の境目 
+##       3.841459       1.959964       1.959964</code></pre>
 </div>
 <div id="前提条件期待度数が小さいときは使えない" class="section level3">
 <h3>前提条件：期待度数が小さいときは使えない</h3>
