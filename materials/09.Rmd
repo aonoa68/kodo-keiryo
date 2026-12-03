@@ -410,19 +410,30 @@ $r = -.78$ で**関係が強く**，かつ $p < .001$ で**偶然とは言いに
 ### 例：タイタニック号の乗客データ
 
 ```{r}
-# R組み込みの Titanic データ
-# データフレーム形式に変換
+# R組み込みの Titanic データ。もとは4次元の集計表（table 形式）なので，
+# as.data.frame() で「1行＝1つの組み合わせ ＋ その人数（Freq）」の形に直す
 titanic <- as.data.frame(Titanic)
-head(titanic)
+
+head(titanic)   # Class・Sex・Age・Survived・Freq の5列。全部で32行ある
 ```
 
 ```{r}
-# 性別と生存の2×2分割表を作る
+# 【目的】性別（Sex）と生存（Survived）だけの 2×2 の表にまとめる。
+#   元の titanic は Class（客室等級）と Age（大人・子ども）も含む32行。
+#   今回はこの2つを使わないので，足し合わせて消す。
+
 titanic_summary <- titanic |>
+  # Sex と Survived の組み合わせごとに行をまとめる（2 × 2 = 4組）
   group_by(Sex, Survived) |>
+  # 各組の人数を合計する。Class と Age の区別は，ここで消える
+  #
+  #   .groups = "drop" は，集計のあとにグループ分けを「残さない」という指定。
+  #   書かないと Sex のグループ分けが残ったままになり，
+  #   このあと sum() を使う計算が「全体の合計」ではなく
+  #   「その性別の中の合計」に変わってしまう（画面上は何も違わないので気づきにくい）
   summarise(Freq = sum(Freq), .groups = "drop")
 
-titanic_summary
+titanic_summary   # 32行 → 4行（男女 × 生存の有無）
 ```
 
 ```{r}

@@ -3472,21 +3472,32 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 </blockquote>
 <div id="例タイタニック号の乗客データ" class="section level3">
 <h3>例：タイタニック号の乗客データ</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># R組み込みの Titanic データ</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co"># データフレーム形式に変換</span></span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># R組み込みの Titanic データ。もとは4次元の集計表（table 形式）なので，</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co"># as.data.frame() で「1行＝1つの組み合わせ ＋ その人数（Freq）」の形に直す</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">head</span>(titanic)</span></code></pre></div>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="fu">head</span>(titanic)   <span class="co"># Class・Sex・Age・Survived・Freq の5列。全部で32行ある</span></span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["Class"],"name":[1],"type":["fct"],"align":["left"]},{"label":["Sex"],"name":[2],"type":["fct"],"align":["left"]},{"label":["Age"],"name":[3],"type":["fct"],"align":["left"]},{"label":["Survived"],"name":[4],"type":["fct"],"align":["left"]},{"label":["Freq"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"1st","2":"Male","3":"Child","4":"No","5":"0","_rn_":"1"},{"1":"2nd","2":"Male","3":"Child","4":"No","5":"0","_rn_":"2"},{"1":"3rd","2":"Male","3":"Child","4":"No","5":"35","_rn_":"3"},{"1":"Crew","2":"Male","3":"Child","4":"No","5":"0","_rn_":"4"},{"1":"1st","2":"Female","3":"Child","4":"No","5":"0","_rn_":"5"},{"1":"2nd","2":"Female","3":"Child","4":"No","5":"0","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 性別と生存の2×2分割表を作る</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>titanic_summary <span class="ot">&lt;-</span> titanic <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="fu">group_by</span>(Sex, Survived) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Freq =</span> <span class="fu">sum</span>(Freq), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>titanic_summary</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 【目的】性別（Sex）と生存（Survived）だけの 2×2 の表にまとめる。</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#   元の titanic は Class（客室等級）と Age（大人・子ども）も含む32行。</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#   今回はこの2つを使わないので，足し合わせて消す。</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>titanic_summary <span class="ot">&lt;-</span> titanic <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="co"># Sex と Survived の組み合わせごとに行をまとめる（2 × 2 = 4組）</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="fu">group_by</span>(Sex, Survived) <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  <span class="co"># 各組の人数を合計する。Class と Age の区別は，ここで消える</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>  <span class="co">#</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>  <span class="co">#   .groups = &quot;drop&quot; は，集計のあとにグループ分けを「残さない」という指定。</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>  <span class="co">#   書かないと Sex のグループ分けが残ったままになり，</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>  <span class="co">#   このあと sum() を使う計算が「全体の合計」ではなく</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>  <span class="co">#   「その性別の中の合計」に変わってしまう（画面上は何も違わないので気づきにくい）</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Freq =</span> <span class="fu">sum</span>(Freq), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>titanic_summary   <span class="co"># 32行 → 4行（男女 × 生存の有無）</span></span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["Sex"],"name":[1],"type":["fct"],"align":["left"]},{"label":["Survived"],"name":[2],"type":["fct"],"align":["left"]},{"label":["Freq"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"Male","2":"No","3":"1364"},{"1":"Male","2":"Yes","3":"367"},{"1":"Female","2":"No","3":"126"},{"1":"Female","2":"Yes","3":"344"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
