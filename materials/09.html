@@ -3251,17 +3251,39 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 </tbody>
 </table>
 <p>2つめは，その場で確かめられます。 <span class="math inline">\(r\)</span> と件数 <span class="math inline">\(n\)</span> が決まれば <span class="math inline">\(p\)</span> は計算できるので，<strong><span class="math inline">\(r\)</span> を固定して <span class="math inline">\(n\)</span> だけ変えてみます。</strong></p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># r と件数 n から p 値を出す</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>p_from_r <span class="ot">&lt;-</span> <span class="cf">function</span>(r, n) {</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  t <span class="ot">&lt;-</span> r <span class="sc">*</span> <span class="fu">sqrt</span>((n <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t), <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>}</span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">r =</span> <span class="fu">c</span>(<span class="fl">0.30</span>, <span class="fl">0.30</span>, <span class="fl">0.30</span>, <span class="fl">0.10</span>, <span class="sc">-</span><span class="fl">0.78</span>),</span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>                <span class="at">n =</span> <span class="fu">c</span>(  <span class="dv">20</span>,  <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">1000</span>,    <span class="dv">32</span>))</span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>d<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="fu">signif</span>(<span class="fu">p_from_r</span>(d<span class="sc">$</span>r, d<span class="sc">$</span>n), <span class="dv">3</span>)</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>d<span class="sc">$</span>判定 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(d<span class="sc">$</span>p <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="st">&quot;有意&quot;</span>, <span class="st">&quot;有意でない&quot;</span>)</span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>d</span></code></pre></div>
+<blockquote>
+<p>下のコードは<strong>読むだけで大丈夫</strong>です。書けるようになる必要はありません。
+<code>function()</code>
+で自分の関数を作るところは，この授業では扱いません。
+見てほしいのは，出てきた<strong>表</strong>のほうです。</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co"># 【準備】r と件数 n を渡すと p 値を返す道具を，自分で作る</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#   function(r, n) { ... } は「r と n を受け取る道具」を作る書き方。</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#   p_from_r という名前を付けておくと，あとで p_from_r(0.3, 20) と呼び出せる。</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>p_from_r <span class="ot">&lt;-</span> <span class="cf">function</span>(r, n) {</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="co"># r と n から t 値を出す。cor.test() が中でやっている計算と同じもの</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  t <span class="ot">&lt;-</span> r <span class="sc">*</span> <span class="fu">sqrt</span>((n <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="co"># pt() は t分布の面積を返す関数。-abs(t) で左の裾の面積を取り，</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  <span class="co"># 2倍して両側にする（両側検定なので左右を足す）</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t), <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">2</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>}</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co"># 【比べる組み合わせ】r と n を，表の形で並べる</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#   上の3行は r が同じ 0.30 で，n だけ 20 → 100 → 1000 と変えている</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">r =</span> <span class="fu">c</span>(<span class="fl">0.30</span>, <span class="fl">0.30</span>, <span class="fl">0.30</span>, <span class="fl">0.10</span>, <span class="sc">-</span><span class="fl">0.78</span>),</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>                <span class="at">n =</span> <span class="fu">c</span>(  <span class="dv">20</span>,  <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">1000</span>,    <span class="dv">32</span>))</span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co"># 【計算】d$p &lt;- ... で，d に p という列を足している</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#   signif(x, 3) は有効数字3桁に丸める（round() は小数点以下の桁，signif() は有効数字）</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a>d<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="fu">signif</span>(<span class="fu">p_from_r</span>(d<span class="sc">$</span>r, d<span class="sc">$</span>n), <span class="dv">3</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co"># ifelse(条件, 真のときの値, 偽のときの値)。行ごとに判定して 判定 列を作る</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a>d<span class="sc">$</span>判定 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(d<span class="sc">$</span>p <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="st">&quot;有意&quot;</span>, <span class="st">&quot;有意でない&quot;</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a>d   <span class="co"># 表を表示する</span></span></code></pre></div>
 <div data-pagedtable="false">
 <script data-pagedtable-source type="application/json">
 {"columns":[{"label":["r"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["n"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["p"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["判定"],"name":[4],"type":["chr"],"align":["left"]}],"data":[{"1":"0.30","2":"20","3":"1.99e-01","4":"有意でない"},{"1":"0.30","2":"100","3":"2.43e-03","4":"有意"},{"1":"0.30","2":"1000","3":"3.04e-22","4":"有意"},{"1":"0.10","2":"1000","3":"1.54e-03","4":"有意"},{"1":"-0.78","2":"32","3":"1.42e-07","4":"有意"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
