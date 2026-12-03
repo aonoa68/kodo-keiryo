@@ -3046,7 +3046,52 @@ ELMSのフィードバック欄に入れてあります。ここでは，<strong
 <code>p &lt; .05</code> と書くと「ぎりぎり有意だった」と読まれるので，
 実際には <span class="math inline">\(p &lt; .001\)</span>
 で棄却できている結果が，ずっと弱く伝わります。 <code>p &lt; .005</code>
-のように，<strong>使わない水準</strong>を作るのもやめてください。</p>
+のように，<strong>この3つ以外の水準を作らない</strong>でください。</p>
+<p>使うのは <code>.001</code>・<code>.01</code>・<code>.05</code>
+の3つだけです。 計算された <span class="math inline">\(p\)</span>
+が，どこに入るかで決まります。</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>計算された <span class="math inline">\(p\)</span></th>
+<th>こう書く</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(p &lt; .001\)</span></td>
+<td><code>p &lt; .001</code></td>
+<td><code>1.788e-07</code> → <code>p &lt; .001</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(.001 \leq p &lt; .01\)</span></td>
+<td><code>p &lt; .01</code></td>
+<td><code>0.0034</code> → <code>p &lt; .01</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(.01 \leq p &lt; .05\)</span></td>
+<td><code>p &lt; .05</code></td>
+<td><code>0.028</code> → <code>p &lt; .05</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p \geq .05\)</span></td>
+<td><strong>実際の値を書く</strong></td>
+<td><code>0.12</code> → <code>p = .12</code>（または
+<code>n.s.</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>いちばん下の行だけ，書き方が違います。 有意にならなかったときに
+<code>p &gt; .05</code> とだけ書くと，<strong>.051 なのか .83
+なのかが分かりません。</strong>
+この2つは読み手にとってまったく違うので，そのまま値を書きます。
+上の3行は「どこまで小さいか」を伝えれば足りるので，水準で書きます。</p>
 <p><strong>今日の7節で，まったく同じ形を書きます。</strong></p>
 <blockquote>
 <p>χ²(1, <em>N</em> = 2201) = 454.5, p &lt; .001, <em>V</em> = .46</p>
