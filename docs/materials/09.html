@@ -2998,7 +2998,7 @@ ELMSのフィードバック欄に入れてあります。ここでは，<strong
 <p><strong>はっきり誤りなのは1行目だけです。</strong>下の3行は作法の問題で，
 意味が逆になるわけではありません。ただ，読む人は作法のとおりに読むので，
 外れていると伝わり方が変わります。</p>
-<p>正しい形は，これだけです。</p>
+<p><strong>この授業では，次の書式にそろえます。</strong></p>
 <blockquote>
 <p>馬力と燃費の間には強い負の相関が認められた，<strong>r(30) = -.78, p
 &lt; .001</strong>。</p>
@@ -3046,8 +3046,8 @@ ELMSのフィードバック欄に入れてあります。ここでは，<strong
 <p><code>p &lt; .05</code>
 も，<strong>命題としては真です</strong>（<span class="math inline">\(1.8
 \times 10^{-7}\)</span> は .05 より小さい）。
-ただし報告では，<strong>その <span class="math inline">\(p\)</span>
-値が通る中でいちばん小さい水準</strong>を書く約束になっています。
+この授業の3水準方式では，<strong>その <span class="math inline">\(p\)</span>
+値が通る中でいちばん小さい水準</strong>を書きます。
 <code>p &lt; .05</code> と書くと，<strong>.05
 よりどれだけ小さいのかが伝わりません。</strong> 実際には <span class="math inline">\(p &lt; .001\)</span>
 で棄却できている結果が，ずっと粗く伝わってしまいます。
@@ -3057,11 +3057,6 @@ ELMSのフィードバック欄に入れてあります。ここでは，<strong
 の3つだけです。 計算された <span class="math inline">\(p\)</span>
 が，どこに入るかで決まります。</p>
 <table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th>計算された <span class="math inline">\(p\)</span></th>
@@ -3088,8 +3083,7 @@ ELMSのフィードバック欄に入れてあります。ここでは，<strong
 <tr class="even">
 <td><span class="math inline">\(p \geq .05\)</span></td>
 <td><strong>実際の値を書く</strong></td>
-<td><code>0.12</code> → <code>p = .12</code>（または
-<code>n.s.</code>）</td>
+<td><code>0.12</code> → <code>p = .12</code></td>
 </tr>
 </tbody>
 </table>
@@ -3310,8 +3304,8 @@ RStudioを起動したら，<strong>まずこれを実行してください。</
 のばらつきが小さくなります。 そうすると「母集団で <span class="math inline">\(\rho = 0\)</span> なのに，標本で 0.10
 が出る」ことが起きにくくなるので， <span class="math inline">\(p\)</span>
 は小さくなる。<strong>それでも関係の強さは 0.10 のままです。</strong>
-<span class="math inline">\(p\)</span> が小さくなったのは「<span class="math inline">\(\rho\)</span>
-は0ではなさそうだ」という確信が上がったということで，
+<span class="math inline">\(p\)</span> が小さくなったのは「<span class="math inline">\(\rho = 0\)</span>
+という仮定のもとでは，この観測結果を説明しにくくなった」ということで，
 関係が強くなったわけではありません。</p>
 <p>最後の行は第8回の <code>mtcars</code>（<code>hp</code> と
 <code>mpg</code>）です。 <span class="math inline">\(r = -.78\)</span>
@@ -4280,7 +4274,7 @@ X-squared = 454.5, df = 1, p-value &lt; 2.2e-16</code></pre>
 <span class="math inline">\(\pm 2\)</span>
 という同じ目安をどの表のどのセルにも使えるのは，この調整のおかげです。</p>
 </blockquote>
-<p>この表では1等が生存側に大きく正，3等と乗員が生存側に負で，「等級が高いほど生存しやすかった」という中身まで読み取れます。<strong>検定は「関連の有無」しか教えてくれません。中身は残差を見て初めて分かります。</strong></p>
+<p>この表では1等が生存側に大きく正，3等と乗員が生存側に負で，「等級が高いほど生存しやすかった」という中身まで読み取れます。<strong>検定が答えるのは「関連があるかどうか」までです。中身は，各群の割合と残差を合わせて読みます。</strong></p>
 <hr />
 </div>
 </div>
@@ -4340,7 +4334,7 @@ X-squared = 454.5, df = 1, p-value &lt; 2.2e-16</code></pre>
 になる理由と，<span class="math inline">\(V\)</span> が <span class="math inline">\(n\)</span> に振り回されない理由
 </summary>
 <p><strong>まず自由度から。</strong>
-カイ二乗検定では，行合計と列合計は観測された表のものに固定されています。すると，自由に決められるセルはごくわずかしかありません。</p>
+自由度を数えるときは，<strong>観測された行合計と列合計を保ったまま，表の中身をどれだけ動かせるか</strong>を考えます。すると，自由に決められるセルはごくわずかしかありません。</p>
 <p>2×2 の表で確かめます。左上（男性・死亡）を <span class="math inline">\(1364\)</span>
 と決めた瞬間，残りの3つは引き算で自動的に決まります。</p>
 <ul>
@@ -4417,8 +4411,10 @@ m\,\chi^2\]</span></p>
 <p><span class="math inline">\(\chi^2\)</span> と <span class="math inline">\(p\)</span> はいくらでも動かせるのに，<span class="math inline">\(V\)</span> は <span class="math inline">\(0.4556\)</span> から動きません。</p>
 <blockquote>
 <p><strong>「有意である」と「関連が強い」は，別のことを言っています。</strong>
-<span class="math inline">\(p\)</span> は <span class="math inline">\(n\)</span> を増やせば小さくできます。<span class="math inline">\(V\)</span> は関連の強さそのものなので，<span class="math inline">\(n\)</span> では動きません。だから本文7節のように
-<span class="math inline">\(\chi^2\)</span>・<span class="math inline">\(p\)</span>・<span class="math inline">\(V\)</span>
+<span class="math inline">\(p\)</span> は <span class="math inline">\(n\)</span> を増やせば小さくできます。一方 <span class="math inline">\(V\)</span>
+は，<strong>いまのように各セルの割合を保ったまま度数だけを増やす場合には，変わりません</strong>。（実際に新しい観測を足せばセルの割合も動くので，そのときは
+<span class="math inline">\(V\)</span>
+も動きます。）だから本文7節のように <span class="math inline">\(\chi^2\)</span>・<span class="math inline">\(p\)</span>・<span class="math inline">\(V\)</span>
 を並べて報告します。</p>
 </blockquote>
 <p>なお，上の表も本文5節も，どちらも<strong>補正なし</strong>の <span class="math inline">\(\chi^2\)</span> から <span class="math inline">\(V\)</span> を計算しています（<span class="math inline">\(V = 0.4556\)</span>）。補正項は <span class="math inline">\(n\)</span>
@@ -4451,8 +4447,8 @@ m\,\chi^2\]</span></p>
 <p>論文・レポートでの記述例：</p>
 <blockquote>
 <p>性別と生存の独立性を検定するためにカイ二乗検定を実施した。
-その結果，性別と生存の間には有意な関連が認められた， χ²(1, N = 2201) =
-454.5, p &lt; .001, <em>V</em> = .46。</p>
+その結果，性別と生存の間には有意な関連が認められた， χ²(1, <em>N</em> =
+2201) = 454.50, p &lt; .001, <em>V</em> = .46。</p>
 </blockquote>
 <blockquote>
 <p><span class="math inline">\(\chi^2\)</span> と <span class="math inline">\(p\)</span> は <code>chisq.test()</code>
@@ -4464,7 +4460,7 @@ m\,\chi^2\]</span></p>
 <p><strong>第8回でよくあった3つの間違いが，ここでもそのまま起きます。</strong></p>
 <ul>
 <li><strong>括弧の中に自由度</strong>（と
-<em>N</em>）を入れる。<code>χ² = 454.5</code> だけでは足りません</li>
+<em>N</em>）を入れる。<code>χ² = 454.50</code> だけでは足りません</li>
 <li><strong>数値は小数2桁。</strong><code>454.4998</code>
 と書かないでください</li>
 <li><strong>p は <code>.001</code>・<code>.01</code>・<code>.05</code>
@@ -4591,7 +4587,7 @@ m\,\chi^2\]</span></p>
 <tr class="even">
 <td><code>penguins</code></td>
 <td><code>species</code> × <code>sex</code>（3×2）</td>
-<td>関連が<strong>無い</strong>例（p = 0.98）</td>
+<td><strong>有意な関連が認められない</strong>例（p ≒ .98）</td>
 </tr>
 </tbody>
 </table>
