@@ -1167,6 +1167,7 @@ ggplot(titanic_pct, aes(x = Sex, y = pct, fill = Survived)) +
 クロス集計表を作成してください。
 
 ```{r, eval=FALSE}
+# table(列, 列) で2つのカテゴリのクロス集計表を作る
 table(mtcars$cyl, mtcars$am)
 ```
 
@@ -1180,9 +1181,10 @@ table(mtcars$cyl, mtcars$am)
 - p値と自由度を確認し，結論を書く
 
 ```{r, eval=FALSE}
-tab <- table(mtcars$cyl, mtcars$am)
-chisq.test(tab)
-chisq.test(tab)$expected
+tab <- table(mtcars$cyl, mtcars$am)   # 表に名前を付けておくと使い回せる
+
+chisq.test(tab)            # 検定の結果
+chisq.test(tab)$expected   # 期待度数。5未満のセルが無いか必ず確かめる
 ```
 
 > ### ⚠ この表では警告が出ます
@@ -1215,12 +1217,15 @@ chisq.test(tab)$expected
 
 ```{r, eval=FALSE}
 mtcars |>
+  # 0/1 や 4・6・8 のままではグラフの凡例が読めないので、名前を付ける
   mutate(
     am  = factor(am,  labels = c("オートマ", "マニュアル")),
     cyl = factor(cyl, labels = c("4気筒", "6気筒", "8気筒"))
   ) |>
   group_by(cyl, am) |>
-  summarise(n = n(), .groups = "drop") |>
+  summarise(n = n(), .groups = "drop") |>   # 組み合わせごとの台数を数える
+  # ここで気筒数だけで分け直す。こうすると下の sum(n) が
+  # 「その気筒数の合計」になり、気筒数ごとに100%の積み上げになる
   group_by(cyl) |>
   mutate(pct = n / sum(n) * 100) |>
   ggplot(aes(x = cyl, y = pct, fill = am)) +

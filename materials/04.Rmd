@@ -87,7 +87,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # ggplot2 はこの中に入っている
 ```
 
 > 毎回必要です。読み込まないまま `ggplot()` を使うと，
@@ -322,6 +322,7 @@ ggplot(data = iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
 ```{r}
 ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length)) +
   geom_point(color = "steelblue") +
+  # facet_wrap(~ 列名) … その列の値ごとに、グラフを分けて並べる
   facet_wrap(~ Species) +
   labs(title = "種ごとの散布図", x = "がく片の長さ", y = "花びらの長さ") +
   theme_bw()
@@ -378,8 +379,8 @@ ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
 
 ```{r}
 ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length)) +
-  geom_point(alpha = 0.6) +
-  geom_smooth(method = "lm", se = TRUE) +
+  geom_point(alpha = 0.6) +                 # alpha は点の透け具合（重なりが見える）
+  geom_smooth(method = "lm", se = TRUE) +   # 直線を当てはめ、まわりに帯を出す
   labs(title = "種を区別しない場合", x = "がく片の長さ (cm)", y = "花びらの長さ (cm)") +
   theme_bw()
 ```
@@ -531,12 +532,13 @@ ggsave(filename = "my_plot.pdf",
 - **凡例の位置**：下（`legend.position = "bottom"`）
 
 ```{r, eval=FALSE}
+# aes() の ___ は列名（引用符なし）、それ以外の ___ は文字（引用符の中）
 ggplot(data = iris, aes(x = ___, y = ___, fill = ___)) +
   geom_boxplot() +
-  scale_fill_brewer(palette = "___") +
+  scale_fill_brewer(palette = "___") +      # "Set2" など、色の組の名前
   labs(title = "___", x = "___", y = "___") +
   theme_bw() +
-  theme(legend.position = "___")
+  theme(legend.position = "___")            # "none" で凡例を消せる
 ```
 
 ### 演習3：グラフの保存

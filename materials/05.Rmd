@@ -76,7 +76,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # filter() や select() はこの中の dplyr の関数
 ```
 
 > 毎回必要です。**今日使う `msleep` は `tidyverse`（ggplot2）に入っているデータ**なので，
@@ -215,7 +215,7 @@ msleep |> head(5)
 **結果を取っておきたいときは，全体に名前をつけます。**
 
 ```{r, eval=FALSE}
-result <- msleep |> head(5)
+result <- msleep |> head(5)   # 結果を表示せず、result という名前で取っておく
 ```
 
 > **読み方**：`|>` は「それを〇〇に渡す」と読みます。
@@ -559,10 +559,10 @@ head(sorted, 5)                                             # 先頭5行
 
 ```{r, eval=FALSE}
 msleep |>
-  select(name, awake) |>
-  mutate(awake_ratio = ___ / ___) |>
-  arrange(___) |>
-  head(___)
+  select(name, awake) |>            # 必要な列だけにする
+  mutate(awake_ratio = ___ / ___) |>  # 新しい列を作る。___ に計算の中身
+  arrange(___) |>                   # 並べ替え。大きい順は desc(列名)
+  head(___)                         # 上から何行見るか
 ```
 
 **問**：上位に並ぶのはどんな動物ですか。`sleep_total`（総睡眠時間）と見比べて，

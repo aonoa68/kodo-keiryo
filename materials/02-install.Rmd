@@ -219,8 +219,8 @@ table:not(.pagedtable table) code {
 3. `>` という記号の右に，次を1行ずつ入力して `Enter` を押します
 
 ```{r, eval=FALSE}
-R.version.string
-1 + 1
+R.version.string   # 入っているRのバージョンが表示されれば成功
+1 + 1              # 2 と返れば、計算も動いている
 ```
 
 4. 次のように表示されれば成功です（バージョン番号は違っていて構いません）
