@@ -43,7 +43,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # pivot_longer() も tidyverse（tidyr）に入っている
 ```
 
 > 毎回必要です。読み込まないまま `filter()` や `ggplot()` を使うと，
@@ -118,7 +118,7 @@ sleep_data |>
 現在の `sleep_data` のような形式：各個人が1行，時点が別の列
 
 ```{r}
-sleep_data
+sleep_data   # 1行＝1人。before と after が別々の列になっている
 ```
 
 ### ロング形式（Long）
@@ -219,7 +219,7 @@ mean difference
 | `t` | t統計量（差の平均 ÷ 差の標準誤差） |
 | `df` | 自由度（$n - 1 = 14$。**$2n$ ではない**） |
 | `p-value` | p値（< 0.05 で有意） |
-| `95% CI` | **差**の95%信頼区間（0を含まなければ有意） |
+| `95% CI` | **母集団での差**の95%信頼区間（0をまたいでいなければ $p < .05$ と対応する） |
 | `mean difference` | 差の平均（= after の平均 − before の平均） |
 
 > **第10回の出力と見比べてください。** 独立2標本では各群の平均が2つ出ましたが，
@@ -264,7 +264,10 @@ $$t = \frac{\bar{d}}{SE_{\bar{d}}} = \frac{\bar{d}}{s_d / \sqrt{n}}$$
 $$d_z = \frac{\bar{d}}{s_d}$$
 
 ```{r}
+# 差の平均を，差の標準偏差で割る（式 d_z = 差の平均 ÷ 差のSD をそのまま書いたもの）
+#   diff_sleep は §4 で作った「後 − 前」の15個の差
 d_paired <- mean(diff_sleep) / sd(diff_sleep)
+
 round(d_paired, 2)
 ```
 
@@ -295,7 +298,7 @@ t.test(sleep_data$after, sleep_data$before, paired = FALSE)
 > `paired = FALSE` にすると，第10回と同じ**Welch法**の独立2標本t検定になります
 > （出力の1行目が `Welch Two Sample t-test` に変わっていることを確認してください）。
 
-**同じデータなのに，結論が変わりました。**
+**同じデータなのに，判定が変わりました。**
 
 | 分析の仕方 | $t$ | $df$ | $p$ | 判定 |
 |------------|----:|-----:|----:|------|
@@ -304,7 +307,9 @@ t.test(sleep_data$after, sleep_data$before, paired = FALSE)
 
 > **検出力**とは，**本当に差があるときに，それを「有意」と判定できる確率**です。
 > 上の表では，同じ15人の同じ数値なのに，対応ありだけが有意になりました。
-> 対応なしで分析した側は，**本当にある差を見逃した**ことになります。
+> この架空データは **1人あたり平均 0.8 時間の増加があるように作ってあります**
+> （`rnorm(n, mean = 0.8, sd = 0.5)` の行）。差があることが分かっているので，
+> 対応なしで分析した側は，**本当にある差を見逃した**と言えます。
 > 対応のある分析のほうが一般に検出力が高いのは，個人差を取り除けるからです（導出②）。
 >
 > 第13回以降でも「ボンフェローニより検出力が高い」といった言い方が出てきます。
@@ -446,9 +451,9 @@ anxiety_data
 ```{r, eval=FALSE}
 anxiety_long <- anxiety_data |>
   pivot_longer(
-    cols      = c(pre, post),
-    names_to  = "___",
-    values_to = "___"
+    cols      = c(pre, post),   # 縦に積み直す列
+    names_to  = "___",          # 元の列名（pre / post）が入る新しい列の名前
+    values_to = "___"           # 値そのものが入る新しい列の名前
   )
 ```
 
@@ -458,6 +463,8 @@ anxiety_long <- anxiety_data |>
 授業前後で不安度スコアが有意に変化したか検定してください。
 
 ```{r, eval=FALSE}
+# 同じ人を2回測ったデータなので、paired に入れる値を考える
+#   引き算の向きは「後 − 前」。先に書いたほうから，あとに書いたほうを引く
 t.test(anxiety_data$post, anxiety_data$pre, paired = ___)
 ```
 
@@ -516,7 +523,7 @@ head(sleep, 12)   # ID 1〜10 が group 1 と group 2 で2回ずつ出てきま�
 
 ## この回で使った関数
 
-出てきた順に並べています。**（）の中に何を入れるか**を確かめたいときに見てください。
+この回で主に使った関数です。**（）の中に何を入れるか**を確かめたいときに見てください。
 
 ::: {.fn-table}
 
