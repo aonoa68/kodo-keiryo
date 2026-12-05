@@ -279,6 +279,7 @@ summary(iris)
 >   （`size = 3` 大きさ，`color = "blue"` 色，`alpha = 0.5` 透け具合）
 
 ```{r}
+# 散布図。点1つが1本の花にあたる
 ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length)) +
   geom_point()
 ```
@@ -286,6 +287,7 @@ ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length)) +
 ### 色で種類を区別する
 
 ```{r}
+# 上との違いは color = Species の1か所だけ。種ごとに点の色が変わる
 ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
   geom_point()
 ```
@@ -330,6 +332,7 @@ ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length)) +
 > - `fill =` は棒の内側，`color =` は棒の枠線の色
 
 ```{r}
+# ヒストグラム。x だけを指定する（縦軸の度数はRが数えてくれる）
 ggplot(data = iris, aes(x = Sepal.Length)) +
   geom_histogram()
 ```
@@ -352,6 +355,8 @@ ggplot(data = iris, aes(x = Sepal.Length)) +
 ### ビンの幅を調整する
 
 ```{r}
+# binwidth で区間の幅を自分で決める
+#   fill は棒の内側の色、color は枠線の色（白で区切ると境目が見える）
 ggplot(data = iris, aes(x = Sepal.Length)) +
   geom_histogram(binwidth = 0.3, fill = "steelblue", color = "white")
 ```
@@ -386,6 +391,7 @@ ggplot(data = iris, aes(x = Sepal.Length)) +
 種ごとのデータ件数を棒グラフで表示します。
 
 ```{r}
+# 棒グラフ。カテゴリの列を x に置くと、各カテゴリの件数を数えて描く
 ggplot(data = iris, aes(x = Species)) +
   geom_bar()
 ```
@@ -402,6 +408,7 @@ ggplot(data = iris, aes(x = Species)) +
 ### 色を付ける
 
 ```{r}
+# fill = Species を足すと、棒が種ごとに塗り分けられる
 ggplot(data = iris, aes(x = Species, fill = Species)) +
   geom_bar()
 ```
@@ -419,6 +426,7 @@ ggplot(data = iris, aes(x = Species, fill = Species)) +
 グループ間の分布を比較するのに便利です。
 
 ```{r}
+# 箱ひげ図。x にカテゴリ、y に数値を置く
 ggplot(data = iris, aes(x = Species, y = Sepal.Length)) +
   geom_boxplot()
 ```
@@ -467,6 +475,8 @@ ggplot(data = iris, aes(x = Species, y = Sepal.Length)) +
 > - 書いたものだけが変わります。省いた項目は元のまま（列名そのまま）です
 
 ```{r}
+# labs() で日本語のラベルを付ける
+#   color = は「凡例の見出し」。色を何に対応づけたかを書く
 ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
   geom_point() +
   labs(
@@ -500,6 +510,7 @@ ggplot(data = iris, aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
 散布図を作成し，`Species` で色分けしてください。
 
 ```{r, eval=FALSE}
+# ___ に列名を入れる。引用符は要らない
 ggplot(data = iris, aes(x = ___, y = ___, color = ___)) +
   geom_point()
 ```
@@ -524,6 +535,8 @@ ggplot(data = iris, aes(x = ___, y = ___, color = ___)) +
 **`binwidth` は 0.2，色は好きなものを選んで構いません。** 色の正解は1つではありません。
 
 ```{r, eval=FALSE}
+# aes() の ___ は列名（引用符なし）
+# fill と labs の ___ は文字なので、引用符の中に書く
 ggplot(data = iris, aes(x = ___)) +
   geom_histogram(binwidth = ___, fill = "___", color = "white") +
   labs(title = "___", x = "___", y = "___")
@@ -543,6 +556,7 @@ ggplot(data = iris, aes(x = ___)) +
 `fill = Species` を追加してカラフルにしてみましょう。
 
 ```{r, eval=FALSE}
+# x にカテゴリの列、y に数値の列。fill にも列名を入れると塗り分けになる
 ggplot(data = iris, aes(x = ___, y = ___, fill = ___)) +
   geom_boxplot() +
   labs(title = "___")

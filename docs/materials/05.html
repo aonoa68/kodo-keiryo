@@ -2954,7 +2954,7 @@ border-radius: 0px;
 <p>この回のコードは，すべて <code>tidyverse</code>
 を読み込んだ状態で動きます。
 RStudioを起動したら，<strong>まずこれを実行してください。</strong></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># filter() や select() はこの中の dplyr の関数</span></span></code></pre></div>
 <blockquote>
 <p>毎回必要です。<strong>今日使う <code>msleep</code> は
 <code>tidyverse</code>（ggplot2）に入っているデータ</strong>なので，
@@ -3196,7 +3196,7 @@ Community の発音スレッド</a></p>
 <p>パイプで処理しても，<code>msleep</code>
 は83行のままです。画面に結果が出るだけです。
 <strong>結果を取っておきたいときは，全体に名前をつけます。</strong></p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> msleep <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> msleep <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5</span>)   <span class="co"># 結果を表示せず、result という名前で取っておく</span></span></code></pre></div>
 <blockquote>
 <p><strong>読み方</strong>：<code>|&gt;</code>
 は「それを〇〇に渡す」と読みます。 <code>データ |&gt; 処理</code> →
@@ -3669,10 +3669,10 @@ HTML版はページをめくれる表になっていますが，RStudioのコン
 に「覚醒時間の割合」を計算した列（<code>awake_ratio = awake / 24</code>）を追加してください。
 その後，値の大きい順に並べ替え，上位10行を表示してください。</p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>msleep <span class="sc">|&gt;</span></span>
-<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  <span class="fu">select</span>(name, awake) <span class="sc">|&gt;</span></span>
-<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">awake_ratio =</span> ___ <span class="sc">/</span> ___) <span class="sc">|&gt;</span></span>
-<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>  <span class="fu">arrange</span>(___) <span class="sc">|&gt;</span></span>
-<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>  <span class="fu">head</span>(___)</span></code></pre></div>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  <span class="fu">select</span>(name, awake) <span class="sc">|&gt;</span>            <span class="co"># 必要な列だけにする</span></span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">awake_ratio =</span> ___ <span class="sc">/</span> ___) <span class="sc">|&gt;</span>  <span class="co"># 新しい列を作る。___ に計算の中身</span></span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>  <span class="fu">arrange</span>(___) <span class="sc">|&gt;</span>                   <span class="co"># 並べ替え。大きい順は desc(列名)</span></span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>  <span class="fu">head</span>(___)                         <span class="co"># 上から何行見るか</span></span></code></pre></div>
 <p><strong>問</strong>：上位に並ぶのはどんな動物ですか。<code>sleep_total</code>（総睡眠時間）と見比べて，
 気づいたことを書いてください。</p>
 </div>

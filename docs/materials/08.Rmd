@@ -62,7 +62,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # cor() と cor.test() は標準の関数。作図に ggplot2 を使う
 ```
 
 > 毎回必要です。読み込まないまま `filter()` や `ggplot()` を使うと，
@@ -391,9 +391,10 @@ $n = 279$ を超えると有意になります。**関係の強さは何も変�
 - 適切なタイトル・軸ラベルをつける
 
 ```{r, eval=FALSE}
+# aes() の ___ は列名（引用符なし）、color と labs の ___ は文字（引用符の中）
 ggplot(mtcars, aes(x = ___, y = ___)) +
   geom_point(color = "___") +
-  geom_smooth(method = "lm", se = TRUE) +
+  geom_smooth(method = "lm", se = TRUE) +   # 直線を当てはめる
   labs(title = "___", x = "___", y = "___") +
   theme_bw()
 ```

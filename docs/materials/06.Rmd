@@ -41,7 +41,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # group_by() / summarise() はこの中の dplyr の関数
 ```
 
 > 毎回必要です。読み込まないまま `filter()` や `ggplot()` を使うと，
@@ -318,8 +318,10 @@ ggplot(sleep_summary, aes(x = vore, y = mean_sleep, fill = vore)) +
 ### エラーバー付き棒グラフ
 
 ```{r}
+# 集計した表（sleep_summary）をそのままグラフの材料にする
 ggplot(sleep_summary, aes(x = vore, y = mean_sleep, fill = vore)) +
-  geom_col() +
+  geom_col() +                       # 棒の高さ＝平均睡眠時間
+  # エラーバーは 平均 ± 標準偏差 の範囲（信頼区間ではありません）
   geom_errorbar(aes(ymin = mean_sleep - sd_sleep,
                     ymax = mean_sleep + sd_sleep),
                 width = 0.2) +
@@ -545,8 +547,8 @@ Mac       ~/Documents/kodo-keiryo
 まずUTF-8版です。何も足さずに読めます。
 
 ```{r, eval=FALSE}
-my_data <- read_csv("data/msleep_ja_utf8.csv")
-my_data
+my_data <- read_csv("data/msleep_ja_utf8.csv")   # UTF-8 で保存されたCSV
+my_data   # 列名が日本語で正しく表示されるか確かめる
 ```
 
 ```text
@@ -562,6 +564,7 @@ my_data
 日本語の列名がそのまま使えます。`group_by()` にも引用符なしで渡せます。
 
 ```{r, eval=FALSE}
+# 列名が日本語でも、やることは同じ
 my_data |>
   group_by(食性) |>
   summarise(n = n(), 平均 = mean(睡眠時間), sd = sd(睡眠時間))
@@ -587,8 +590,8 @@ Shift_JIS（CP932）になります。** この食い違いが起きると，日
 さきほどと同じことを，CP932版のファイルでやってみてください。
 
 ```{r, eval=FALSE}
-my_data <- read_csv("data/msleep_ja_cp932.csv")
-my_data
+my_data <- read_csv("data/msleep_ja_cp932.csv")   # こちらは CP932 で保存されたCSV
+my_data   # 列名が読めない記号になるのを確かめる（対処は下の説明）
 ```
 
 ```text
@@ -711,11 +714,11 @@ Excelで管理しているデータなら，CSVに変換せずこちらのほう
 
 ```{r, eval=FALSE}
 iris |>
-  group_by(___) |>
+  group_by(___) |>     # 分ける基準の列（カテゴリの列）
   summarise(
-    n    = n(),
-    mean = mean(___),
-    sd   = sd(___)
+    n    = n(),        # 件数
+    mean = mean(___),  # 平均を出したい数値の列
+    sd   = sd(___)     # 同じ列を入れる
   )
 ```
 

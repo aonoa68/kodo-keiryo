@@ -52,6 +52,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 ### 相関分析（第8回）の復習
 
 ```{r}
+# 量 と 量。がく片の長さと花びらの長さに直線的な関係があるか
 cor.test(iris$Sepal.Length, iris$Petal.Length)
 ```
 
@@ -62,17 +63,30 @@ cor.test(iris$Sepal.Length, iris$Petal.Length)
 ### カイ二乗検定（第9回）の復習
 
 ```{r}
+# カテゴリ と カテゴリ。まず table() でクロス集計表を作ってから渡す
 tab <- table(mtcars$cyl, mtcars$am)
 chisq.test(tab)
 ```
 
-**報告例**：χ²(2, N = 32) = ○○, *p* = ○○
+**この表は χ²(2, *N* = 32) = 8.74, *p* = .013 ですが，そのままでは報告できません。**
+期待度数が5未満のセルが6つ中3つあり，**警告が出ます**。第9回の方針どおり，
+フィッシャーの正確確率検定に切り替えます。
+
+```{r}
+# 近似を使わず確率を直接数え上げる。渡すものは chisq.test() と同じ表
+fisher.test(tab)
+```
+
+**報告例**：シリンダー数とトランスミッションの関連をフィッシャーの正確確率検定で
+検討したところ，有意な関連が認められた（*p* < .01）。
+**フィッシャーでは χ² と自由度は書きません。**
 
 ---
 
 ### 独立t検定（第10回）の復習
 
 ```{r}
+# グループ と 量。~ の左に数値、右に2群に分ける列
 t.test(mpg ~ am, data = mtcars)
 ```
 
@@ -83,12 +97,17 @@ t.test(mpg ~ am, data = mtcars)
 ### 対応ありt検定（第11回）の復習
 
 ```{r}
+# 同じ人を2回測ったデータ。set.seed() で誰が実行しても同じ乱数になる
 set.seed(42)
 n <- 15
 before <- round(rnorm(n, 6.0, 0.8), 1)
 after  <- round(before + rnorm(n, 0.8, 0.5), 1)
+
+# paired = TRUE。引き算の向きは「後 − 前」
 t.test(after, before, paired = TRUE)
 ```
+
+**報告例**：*t*(14) = 3.62, *p* = .003, *d*~z~ = 0.93
 
 ---
 

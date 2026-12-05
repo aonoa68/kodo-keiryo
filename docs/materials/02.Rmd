@@ -104,11 +104,11 @@ plt.show()
 ```{r, eval=FALSE}
 library(tidyverse)
 
-read_csv("data.csv") |>
-  group_by(group) |>
-  summarise(mean = mean(value)) |>
-  ggplot(aes(x = group, y = mean)) +
-  geom_col()
+read_csv("data.csv") |>        # CSVファイルを読み込み
+  group_by(group) |>           # group の列でグループに分け
+  summarise(mean = mean(value)) |>  # グループごとに value の平均を出し
+  ggplot(aes(x = group, y = mean)) +  # その結果をそのままグラフへ渡す
+  geom_col()                   # 棒グラフにする
 ```
 
 #### この3つを並べて見えること
@@ -177,16 +177,17 @@ mean(c(85, 72, 91, 68, 79))
 実際に，1000万個の乱数の平均を計算してみます。
 
 ```{r}
-x <- rnorm(1e7)
-system.time(mean(x))
+x <- rnorm(1e7)          # 1000万個の乱数を作る（1e7 は 10000000 のこと）
+system.time(mean(x))     # system.time() は、中の処理にかかった時間を測る
 ```
 
 一瞬で終わります。では，まったく同じ計算を**Rのループで**書いてみます。
 
 ```{r}
+# 同じ平均を、Rのループで1つずつ足して計算する
 system.time({
   s <- 0
-  for (i in seq_along(x)) s <- s + x[i]
+  for (i in seq_along(x)) s <- s + x[i]   # 1000万回くり返す
   s / length(x)
 })
 ```
@@ -321,8 +322,8 @@ tidyverseは，この考え方を共有するパッケージ群の総称です�
 RStudioを起動し，**Console** に次を1行ずつ入力して `Enter` を押してください。
 
 ```{r, eval=FALSE}
-R.version.string
-1 + 1
+R.version.string   # 入っているRのバージョンが表示されれば成功
+1 + 1              # 2 と返れば、計算も動いている
 ```
 
 バージョン番号が表示され，`[1] 2` と出れば問題ありません。
@@ -548,8 +549,8 @@ Python   average  =   mean( scores )
 > Rは `mean()` も `sd()` も最初から使えます。1-1で見た「統計がR本体に入っている」の一例です。
 
 ```{r}
-average <- mean(scores)
-average
+average <- mean(scores)   # 計算結果に average という名前を付けて取っておく
+average                   # 名前だけを書くと、中身が表示される
 ```
 
 > **代入しない場合との違い**

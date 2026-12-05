@@ -2942,7 +2942,8 @@ border-radius: 0px;
 </div>
 <div id="相関分析第8回の復習" class="section level3">
 <h3>相関分析（第8回）の復習</h3>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">cor.test</span>(iris<span class="sc">$</span>Sepal.Length, iris<span class="sc">$</span>Petal.Length)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># 量 と 量。がく片の長さと花びらの長さに直線的な関係があるか</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">cor.test</span>(iris<span class="sc">$</span>Sepal.Length, iris<span class="sc">$</span>Petal.Length)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -2960,19 +2961,35 @@ border-radius: 0px;
 </div>
 <div id="カイ二乗検定第9回の復習" class="section level3">
 <h3>カイ二乗検定（第9回）の復習</h3>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">table</span>(mtcars<span class="sc">$</span>cyl, mtcars<span class="sc">$</span>am)</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">chisq.test</span>(tab)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># カテゴリ と カテゴリ。まず table() でクロス集計表を作ってから渡す</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">table</span>(mtcars<span class="sc">$</span>cyl, mtcars<span class="sc">$</span>am)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">chisq.test</span>(tab)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s Chi-squared test
 ## 
 ## data:  tab
 ## X-squared = 8.7407, df = 2, p-value = 0.01265</code></pre>
-<p><strong>報告例</strong>：χ²(2, N = 32) = ○○, <em>p</em> = ○○</p>
+<p><strong>この表は χ²(2, <em>N</em> = 32) = 8.74, <em>p</em> = .013
+ですが，そのままでは報告できません。</strong>
+期待度数が5未満のセルが6つ中3つあり，<strong>警告が出ます</strong>。第9回の方針どおり，
+フィッシャーの正確確率検定に切り替えます。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># 近似を使わず確率を直接数え上げる。渡すものは chisq.test() と同じ表</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">fisher.test</span>(tab)</span></code></pre></div>
+<pre><code>## 
+##  Fisher&#39;s Exact Test for Count Data
+## 
+## data:  tab
+## p-value = 0.009105
+## alternative hypothesis: two.sided</code></pre>
+<p><strong>報告例</strong>：シリンダー数とトランスミッションの関連をフィッシャーの正確確率検定で
+検討したところ，有意な関連が認められた（<em>p</em> &lt; .01）。
+<strong>フィッシャーでは χ² と自由度は書きません。</strong></p>
 <hr />
 </div>
 <div id="独立t検定第10回の復習" class="section level3">
 <h3>独立t検定（第10回）の復習</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">t.test</span>(mpg <span class="sc">~</span> am, <span class="at">data =</span> mtcars)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># グループ と 量。~ の左に数値、右に2群に分ける列</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">t.test</span>(mpg <span class="sc">~</span> am, <span class="at">data =</span> mtcars)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -2990,11 +3007,14 @@ border-radius: 0px;
 </div>
 <div id="対応ありt検定第11回の復習" class="section level3">
 <h3>対応ありt検定（第11回）の復習</h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">15</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(n, <span class="fl">6.0</span>, <span class="fl">0.8</span>), <span class="dv">1</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>after  <span class="ot">&lt;-</span> <span class="fu">round</span>(before <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="fl">0.8</span>, <span class="fl">0.5</span>), <span class="dv">1</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 同じ人を2回測ったデータ。set.seed() で誰が実行しても同じ乱数になる</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">15</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(n, <span class="fl">6.0</span>, <span class="fl">0.8</span>), <span class="dv">1</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>after  <span class="ot">&lt;-</span> <span class="fu">round</span>(before <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="fl">0.8</span>, <span class="fl">0.5</span>), <span class="dv">1</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co"># paired = TRUE。引き算の向きは「後 − 前」</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Paired t-test
 ## 
@@ -3006,6 +3026,8 @@ border-radius: 0px;
 ## sample estimates:
 ## mean difference 
 ##       0.6266667</code></pre>
+<p><strong>報告例</strong>：<em>t</em>(14) = 3.62, <em>p</em> = .003,
+<em>d</em><sub>z</sub> = 0.93</p>
 <hr />
 </div>
 </div>

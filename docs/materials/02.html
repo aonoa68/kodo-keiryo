@@ -3008,11 +3008,11 @@ border-radius: 0px;
 <p><strong>R の場合</strong></p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">&quot;data.csv&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(value)) <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> mean)) <span class="sc">+</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">&quot;data.csv&quot;</span>) <span class="sc">|&gt;</span>        <span class="co"># CSVファイルを読み込み</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span>           <span class="co"># group の列でグループに分け</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(value)) <span class="sc">|&gt;</span>  <span class="co"># グループごとに value の平均を出し</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> mean)) <span class="sc">+</span>  <span class="co"># その結果をそのままグラフへ渡す</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="fu">geom_col</span>()                   <span class="co"># 棒グラフにする</span></span></code></pre></div>
 </div>
 <div id="この3つを並べて見えること" class="section level4">
 <h4>この3つを並べて見えること</h4>
@@ -3103,18 +3103,19 @@ int main(void) {
 <p>よく「C ＞ Python ＞ R
 の順に速い」と言われます。これは<strong>単純化しすぎです。</strong></p>
 <p>実際に，1000万個の乱数の平均を計算してみます。</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e7</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">mean</span>(x))</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e7</span>)          <span class="co"># 1000万個の乱数を作る（1e7 は 10000000 のこと）</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">mean</span>(x))     <span class="co"># system.time() は、中の処理にかかった時間を測る</span></span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.019    0.001    0.021</code></pre>
+##    0.021    0.004    0.029</code></pre>
 <p>一瞬で終わります。では，まったく同じ計算を<strong>Rのループで</strong>書いてみます。</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">system.time</span>({</span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(x)) s <span class="ot">&lt;-</span> s <span class="sc">+</span> x[i]</span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  s <span class="sc">/</span> <span class="fu">length</span>(x)</span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>})</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># 同じ平均を、Rのループで1つずつ足して計算する</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">system.time</span>({</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(x)) s <span class="ot">&lt;-</span> s <span class="sc">+</span> x[i]   <span class="co"># 1000万回くり返す</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  s <span class="sc">/</span> <span class="fu">length</span>(x)</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>})</span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.284    0.004    0.292</code></pre>
+##    0.280    0.003    0.285</code></pre>
 <p>上の2つの「経過」を見比べてください。<strong>同じ計算でも，<code>mean()</code>
 のほうが明確に速く終わっています</strong>（実行環境によって数値は変わります）。</p>
 <p>理由は，<code>mean()</code>
@@ -3295,8 +3296,8 @@ data（整然データ）</strong> という考え方を指します。</p>
 <p>第1回の授業内でRとRStudioを入れました。まず，全員の環境が動くことを確認します。</p>
 <p>RStudioを起動し，<strong>Console</strong> に次を1行ずつ入力して
 <code>Enter</code> を押してください。</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>R.version.string</span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>R.version.string   <span class="co"># 入っているRのバージョンが表示されれば成功</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>              <span class="co"># 2 と返れば、計算も動いている</span></span></code></pre></div>
 <p>バージョン番号が表示され，<code>[1] 2</code>
 と出れば問題ありません。</p>
 <div id="まだ入っていない途中で止まっている場合" class="section level3">
@@ -3614,8 +3615,8 @@ Python   average  =   mean( scores )
 Rは <code>mean()</code> も <code>sd()</code>
 も最初から使えます。1-1で見た「統計がR本体に入っている」の一例です。</p>
 </blockquote>
-<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>average <span class="ot">&lt;-</span> <span class="fu">mean</span>(scores)</span>
-<span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a>average</span></code></pre></div>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>average <span class="ot">&lt;-</span> <span class="fu">mean</span>(scores)   <span class="co"># 計算結果に average という名前を付けて取っておく</span></span>
+<span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a>average                   <span class="co"># 名前だけを書くと、中身が表示される</span></span></code></pre></div>
 <pre><code>## [1] 79</code></pre>
 <blockquote>
 <p><strong>代入しない場合との違い</strong></p>
