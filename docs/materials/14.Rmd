@@ -43,7 +43,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # TukeyHSD() は標準の関数。集計に dplyr を使う
 ```
 
 > 毎回必要です。読み込まないまま `filter()` や `ggplot()` を使うと，
@@ -291,12 +291,16 @@ p_box
 iris |>
   group_by(Species) |>
   summarise(n = n(), M = mean(Sepal.Length), SD = sd(Sepal.Length)) |>
+  # across(どの列に, 何をするか) …「数値の列すべてを小数2桁に丸める」
+  #   where(is.numeric) … 中身が数値の列だけを選ぶ
+  #   ~ round(., 2)     … その場で作る短い関数。「.」が選ばれた列を指す
   mutate(across(where(is.numeric), ~ round(., 2)))
 ```
 
 ### Step 2：前提条件の確認
 
 ```{r}
+# 3群の分散が等しいかを確かめる（分散分析の前提）
 bartlett.test(Sepal.Length ~ Species, data = iris)
 ```
 
@@ -318,13 +322,18 @@ pairwise.t.test(iris$Sepal.Length, iris$Species,
 ### Step 3：分散分析
 
 ```{r}
+# 一元配置分散分析。~ の左に数値、右に群分けの列
+#   結果をそのまま表示せず、result_anova に取っておく（あとで TukeyHSD に渡す）
 result_anova <- aov(Sepal.Length ~ Species, data = iris)
-summary(result_anova)
+
+summary(result_anova)   # summary() を通すと、おなじみの分散分析表になる
 ```
 
 ### Step 4：多重比較
 
 ```{r}
+# 多重比較。aov() の結果をそのまま渡すと、全ペアの比較を一度に返す
+#   p adj は、比較の回数を考慮して調整したあとの p 値
 TukeyHSD(result_anova)
 ```
 
@@ -359,7 +368,9 @@ Tukey HSD で多重比較を行ってください。
 どの群間に有意差がありましたか？
 
 ```{r, eval=FALSE}
+# ___ の左に比べたい数値の列、右に群分けの列を入れる
 result <- aov(___ ~ ___, data = iris)
+
 TukeyHSD(result)
 ```
 
@@ -402,10 +413,13 @@ TukeyHSD(result)
 > 先に因子（factor）に変換してください。
 
 ```{r, eval=FALSE}
+# cyl は 4・6・8 という数値なので、factor() でカテゴリに変えてから使う
+#   これを忘れると、3群の比較ではなく1本の直線の当てはめになる
 mtcars2 <- mtcars |> mutate(cyl_f = factor(cyl))
-result  <- aov(hp ~ cyl_f, data = mtcars2)
-summary(result)
-TukeyHSD(result)
+
+result <- aov(hp ~ cyl_f, data = mtcars2)
+summary(result)     # まず全体として差があるか
+TukeyHSD(result)    # 差があったら、どのペアの間か
 ```
 
 > `summary(result)` の `Df` が **2**（$= k-1$）になっていれば，正しく群比較になっています。
@@ -467,7 +481,7 @@ TukeyHSD(result)
 
 ## この回で使った関数
 
-出てきた順に並べています。**（）の中に何を入れるか**を確かめたいときに見てください。
+この回で主に使った関数です。**（）の中に何を入れるか**を確かめたいときに見てください。
 
 ::: {.fn-table}
 

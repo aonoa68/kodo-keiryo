@@ -43,7 +43,7 @@ if (requireNamespace("ragg", quietly = TRUE)) {
 RStudioを起動したら，**まずこれを実行してください。**
 
 ```{r}
-library(tidyverse)
+library(tidyverse)   # aov() は標準の関数だが，集計と作図に tidyverse を使う
 ```
 
 > 毎回必要です。読み込まないまま `filter()` や `ggplot()` を使うと，
@@ -413,6 +413,8 @@ round(ss[1] / sum(ss), 3)
 ## 6. 可視化：平均値±SDの棒グラフ
 
 ```{r}
+# 先に「種ごとの平均・標準偏差・件数」の表を作る
+#   1列が1つの集計値になるので、そのままグラフの材料に使える
 iris_summary <- iris |>
   group_by(Species) |>
   summarise(
@@ -422,7 +424,9 @@ iris_summary <- iris |>
   )
 
 ggplot(iris_summary, aes(x = Species, y = mean, fill = Species)) +
-  geom_col(width = 0.6) +
+  geom_col(width = 0.6) +                     # 棒の高さ＝平均
+  # エラーバー。ここでは 平均 ± 標準偏差 の範囲を描いている
+  #   ymin / ymax に下端と上端、width は横棒の長さ
   geom_errorbar(aes(ymin = mean - sd, ymax = mean + sd), width = 0.15) +
   scale_fill_brewer(palette = "Set2") +
   labs(title = "種ごとのがく片の長さ（平均±SD）",
@@ -466,8 +470,10 @@ ggplot(iris_summary, aes(x = Species, y = mean, fill = Species)) +
 **あわせて，群ごとのSDも見てください。**
 
 ```{r, eval=FALSE}
+# 等分散性の検定。~ の左に数値、右にグループの列
 bartlett.test(Petal.Length ~ Species, data = iris)
 
+# 検定の数字だけでなく、群ごとの標準偏差そのものも見ておく
 iris |>
   group_by(Species) |>
   summarise(sd = sd(Petal.Length))
@@ -547,7 +553,7 @@ iris |>
 
 ## この回で使った関数
 
-出てきた順に並べています。**（）の中に何を入れるか**を確かめたいときに見てください。
+この回で主に使った関数です。**（）の中に何を入れるか**を確かめたいときに見てください。
 
 ::: {.fn-table}
 
