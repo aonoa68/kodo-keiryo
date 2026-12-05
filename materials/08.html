@@ -3248,7 +3248,7 @@ sample estimates:
 </tr>
 <tr class="even">
 <td><code>95% CI</code></td>
-<td>相関係数の95%信頼区間</td>
+<td><strong>母</strong>相関係数 <span class="math inline">\(\rho\)</span> の95%信頼区間</td>
 </tr>
 <tr class="odd">
 <td><code>cor</code></td>
@@ -3264,8 +3264,8 @@ sample estimates:
 0\)</span>）が正しいとしたら，手元に出たくらい，
 あるいはそれ以上に偏った標本が得られる確率</strong></p>
 <p><span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>
-は，「がく片と花びらの長さにまったく関係がないのに， 150本を取ったら
-<span class="math inline">\(r = 0.87\)</span>
+は，「がく片と花びらの長さに<strong>直線的な関係がまったくない</strong>のに，
+150本を取ったら <span class="math inline">\(r = 0.87\)</span>
 ほど強い値が出てしまった」ということが，
 それほど起きにくいという意味です。<strong>起きにくいことが起きたと考えるより，
 「関係がない」という前提のほうを捨てる</strong> ——
@@ -3275,7 +3275,7 @@ sample estimates:
 <p>逆に，<span class="math inline">\(p\)</span>
 値は「帰無仮説が正しい確率」では<strong>ありません</strong>（正しいと仮定して計算した確率です）。
 関係の<strong>強さ</strong>も表しません（下の導出③）。
-分布の図で見る版は<a href="09.html#kikyakuiki">第9回の6節</a>にあります。</p>
+分布の図で見る版は<a href="09.html#kikyakuiki">第9回の4節</a>にあります。</p>
 </blockquote>
 <details open>
 <summary>
@@ -3340,10 +3340,8 @@ sample estimates:
 = 4\)</span> なら有意になりません。</p>
 <p>逆の方向も見てみます。iris のがく片の<strong>長さと幅</strong>は
 <span class="math inline">\(r =
--0.1176\)</span>（ほとんど相関なし）で，<span class="math inline">\(n =
-150\)</span> では <span class="math inline">\(t = -1.44\)</span>，<span class="math inline">\(p = 0.152\)</span>
-となり有意ではありません。しかし <span class="math inline">\(r\)</span>
-が同じまま <span class="math inline">\(n\)</span> が増えると，</p>
+-0.1176\)</span>（直線的な関連はほとんどない）で，<span class="math inline">\(n = 150\)</span> では <span class="math inline">\(t = -1.44\)</span>，<span class="math inline">\(p
+= 0.152\)</span> となり有意ではありません。しかし <span class="math inline">\(r\)</span> が同じまま <span class="math inline">\(n\)</span> が増えると，</p>
 <table>
 <thead>
 <tr class="header">
