@@ -4,3 +4,9 @@ __pycache__/
 *_cache/
 *_files/
 Rplots.pdf
+
+# 未公開の模範解答はこのリポジトリに置かない（2026-12-06）
+# このリポジトリは public なので、docs/ の外でも raw.githubusercontent.com から読める。
+# 実体は 北大非常勤/未公開_模範解答/（gitの外）。
+# Dropboxが削除済みのファイルを復元することがあるため、保険として無視する。
+model_answers/
