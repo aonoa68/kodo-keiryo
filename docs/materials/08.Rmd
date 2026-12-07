@@ -217,7 +217,9 @@ ggplot(iris, aes(x = Sepal.Length, y = Petal.Length, color = Species)) +
 >   `select()` で数値の列だけにしてから渡してください
 >   （`cor(iris)` はエラー。`iris` には種名の列があるためです）
 > - 欠損があると `NA` になります。`use = "complete.obs"` で欠損のある行を除けます
-> - `method = "spearman"` で順位相関も出せます（**既定はピアソン**）
+> - `method = "spearman"` で順位相関も出せます（**既定はピアソン**）。
+>   順位相関をいつ使うのか，何が変わるのかは
+>   **[第12回の発展節「直線でないときの相関」](12.html#spearman)** にまとめました
 
 ```{r}
 # 2変数の相関係数
