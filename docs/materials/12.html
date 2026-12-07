@@ -3658,11 +3658,37 @@ setosa です。 種ごとに分けて当てはめると，傾きは 0.13・0.69
 <div id="次回の予告" class="section level2">
 <h2>次回の予告</h2>
 <p>次回（第13回）から<strong>分散分析</strong>に入ります。</p>
+<blockquote>
+<p><strong>教科書には，対応のない一元配置分散分析にあたる章がありません。</strong>
+配布資料だけで進めるので，<strong>教科書の予習は要りません。</strong>
+代わりに，次の3点を頭に入れてきてください。</p>
+</blockquote>
+<p><strong>1.
+t検定を繰り返すと，誤って有意になる確率が積み上がります。</strong></p>
+<p>3群あると比較は3組です。1組あたり5%で間違えるとすると，
+3組のうち<strong>どれか1つでも</strong>間違う確率は <span class="math inline">\(1 - 0.95^3 =
+0.14\)</span>，つまり<strong>約14%</strong>です。
+群が増えるほど悪化します（6群なら15組で約54%）。
+だから「t検定を何回も繰り返す」という方法は使えません。</p>
+<p><strong>2. 分散分析は，ばらつきを2つに分けます。</strong></p>
+<p>全体のばらつきを，</p>
 <ul>
-<li>なぜ3群以上のときにt検定を繰り返してはいけないのか？</li>
-<li>一元配置分散分析（one-way ANOVA）の論理</li>
+<li><strong>群と群の違いによるばらつき</strong>（群間）</li>
+<li><strong>同じ群の中のばらつき</strong>（群内＝誤差）</li>
 </ul>
-<p>教科書の分散分析の章を読んでおいてください。</p>
+<p>の2つに分解します。「分散分析」という名前は，ここから来ています。</p>
+<p><strong>3. <span class="math inline">\(F\)</span>
+は，その2つの比です。</strong></p>
+<p><span class="math display">\[F =
+\frac{\text{群間のばらつき}}{\text{群内のばらつき}}\]</span></p>
+<p>群による差が無ければ，分子と分母はどちらも同じ「偶然のばらつき」を測るので，
+<span class="math inline">\(F\)</span>
+は<strong>1のあたり</strong>になります。差が大きいほど <span class="math inline">\(F\)</span> は大きくなります。</p>
+<blockquote>
+<p><strong>分散分析が答えるのは「どこかに差があるか」までです。</strong>
+「どの群とどの群が違うのか」は言ってくれません。
+それを調べるのが，第14回の<strong>多重比較</strong>です。</p>
+</blockquote>
 <hr />
 <p style="margin:2em 0 1em 0;">
 <a href="../" style="display:inline-block;padding:.4em .9em;border:1px solid #18bc9c;border-radius:4px;color:#18bc9c;text-decoration:none;">←
