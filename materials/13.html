@@ -3844,8 +3844,50 @@ SEはSDを <span class="math inline">\(\sqrt{n}\)</span>
 <ul>
 <li>演習1〜4を仕上げておく</li>
 <li>次回は <strong>多重比較と分析結果のまとめ方</strong> を学びます</li>
-<li>教科書の多重比較（Tukey法など）の部分を読んでおく</li>
 </ul>
+<blockquote>
+<p><strong>教科書には多重比較だけを扱った章がありません。</strong>
+配布資料だけで進めるので，<strong>教科書の予習は要りません。</strong>
+代わりに，次の3点を頭に入れてきてください。</p>
+</blockquote>
+<p><strong>1. 分散分析のあとに，まだ仕事が残っています。</strong></p>
+<p>今日の分散分析が答えたのは「<strong>どこかに差がある</strong>」までです。
+3群あったとき，どのペアが違うのかは，まだ分かっていません。</p>
+<p><strong>2.
+そこでt検定を総当たりでやると，今日見た問題が戻ってきます。</strong></p>
+<p>3組を5%ずつで検定すれば，どれか1つを間違う確率はまた<strong>約14%</strong>です。
+分散分析でせっかく守った誤り率が，最後の一手で崩れてしまいます。</p>
+<p><strong>3. Tukey HSD 法は，「全ペアを比べる」ことを織り込んだ <span class="math inline">\(p\)</span> 値を返します。</strong></p>
+<p><span class="math inline">\(p\)</span>
+値そのものを調整するので，<strong>調整後の値を 0.05
+と比べるだけ</strong>で済みます。 出力には次の4つが並びます。</p>
+<table>
+<thead>
+<tr class="header">
+<th>列</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>diff</code></td>
+<td>2群の平均の差</td>
+</tr>
+<tr class="even">
+<td><code>lwr</code> / <code>upr</code></td>
+<td>その差の95%信頼区間</td>
+</tr>
+<tr class="odd">
+<td><code>p adj</code></td>
+<td><strong>調整済みの <span class="math inline">\(p\)</span>
+値。見るのはここです</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>第14回では発展として，<strong>要因を2つにした分析</strong>（二元配置分散分析と重回帰）も扱います。
+こちらは余力のある人向けで，テストには出しません。</p>
+</blockquote>
 <hr />
 <p style="margin:2em 0 1em 0;">
 <a href="../" style="display:inline-block;padding:.4em .9em;border:1px solid #18bc9c;border-radius:4px;color:#18bc9c;text-decoration:none;">←
