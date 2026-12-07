@@ -2967,6 +2967,11 @@ border-radius: 0px;
 <td>同一人の2時点比較</td>
 <td><code>t.test(..., paired=TRUE)</code></td>
 </tr>
+<tr class="odd">
+<td>単回帰（発展・第12回）</td>
+<td>連続変数から連続変数を予測する式</td>
+<td><code>lm()</code></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2976,6 +2981,7 @@ border-radius: 0px;
 <li>一元配置分散分析：<code>aov()</code> + <code>summary()</code></li>
 <li>多重比較（Tukey HSD）：<code>TukeyHSD()</code></li>
 <li>効果量 η²</li>
+<li><strong>発展</strong>：二元配置分散分析と交互作用（<code>aov(y ~ A * B)</code>），重回帰（<code>lm(y ~ x1 + x2)</code>）</li>
 </ul>
 <hr />
 </div>
@@ -2984,7 +2990,10 @@ border-radius: 0px;
 <h2>分析方法の選択フローチャート</h2>
 <pre><code>比較・関連を調べたい
         │
-        ├── 連続変数 × 連続変数 ──→ 相関分析 (cor.test)
+        ├── 連続変数 × 連続変数
+        │     ├── 関係の強さを知りたい ──→ 相関分析 (cor.test)
+        │     └── 予測の式がほしい　　 ──→ 回帰分析 (lm)〔発展〕
+        │                                   説明変数が2つ以上なら重回帰
         │
         ├── カテゴリ × カテゴリ ──→ カイ二乗検定 (chisq.test)
         │
@@ -2994,8 +3003,11 @@ border-radius: 0px;
                 │     ├── 対応なし ──→ 独立t検定 (t.test)
                 │     └── 対応あり ──→ 対応t検定 (t.test, paired=TRUE)
                 │
-                └── 3群以上
-                      └── 一元配置ANOVA (aov) → TukeyHSD</code></pre>
+                ├── 3群以上・要因1つ
+                │     └── 一元配置ANOVA (aov) → TukeyHSD
+                │
+                └── 要因2つ
+                      └── 二元配置ANOVA (aov, y ~ A * B)〔発展〕</code></pre>
 <hr />
 </div>
 <div id="報告フォーマットのまとめ" class="section level2">
@@ -3028,6 +3040,21 @@ border-radius: 0px;
 <p>〇〇の主効果が有意であった，<em>F</em>(df1, df2) = 〇〇, <em>p</em>
 &lt; .〇〇, η² = .〇〇。 Tukey HSD の結果，〇〇と〇〇（<em>p</em> &lt;
 .001）の間に有意差が認められた。</p>
+</blockquote>
+</div>
+<div id="回帰分析発展" class="section level3">
+<h3>回帰分析（発展）</h3>
+<blockquote>
+<p>〇〇から〇〇を予測する回帰分析を行った。回帰式は有意であり，<em>F</em>(df1,
+df2) = 〇〇, <em>p</em> &lt; .〇〇, <em>R</em><sup>2</sup> =
+.〇〇であった。〇〇の回帰係数は有意であり（<em>b</em> = 〇〇,
+<em>SE</em> = 〇〇, <em>t</em>(df) = 〇〇, <em>p</em> &lt; .〇〇），
+〇〇が1単位大きいと〇〇は平均〇〇変化した。</p>
+</blockquote>
+<blockquote>
+<p>説明変数が2つ以上のときは <em>R</em><sup>2</sup>
+ではなく<strong>調整済み</strong> <em>R</em><sup>2</sup>
+を書きます。</p>
 </blockquote>
 <hr />
 </div>
@@ -3097,18 +3124,30 @@ border-radius: 0px;
 <td>参考書：RユーザのためのRStudio実践入門</td>
 </tr>
 <tr class="even">
-<td>回帰分析・重回帰分析</td>
+<td>重回帰のより進んだ内容（変数の選び方・多重共線性）</td>
 <td>教科書 Chapter 12「複数の変数で一つの変数を説明する」</td>
 </tr>
 <tr class="odd">
+<td>ロジスティック回帰（結果が2値のとき）</td>
+<td>教科書 Chapter 12発展「説明変数から二値データを予測する」</td>
+</tr>
+<tr class="even">
+<td>因子分析</td>
+<td>教科書 Chapter 13「変数に共通する因子を見つける」</td>
+</tr>
+<tr class="odd">
+<td>クラスター分析</td>
+<td>教科書 Chapter 14「人をグループに分ける」</td>
+</tr>
+<tr class="even">
 <td>共分散分析・反復測定ANOVA</td>
 <td>統計的方法論の発展的授業</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>レポート作成（R Markdown）</td>
 <td>RStudio の R Markdown 入門</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>機械学習</td>
 <td><code>tidymodels</code> パッケージ</td>
 </tr>
