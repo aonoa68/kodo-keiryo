@@ -3106,7 +3106,7 @@ int main(void) {
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fl">1e7</span>)          <span class="co"># 1000万個の乱数を作る（1e7 は 10000000 のこと）</span></span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">mean</span>(x))     <span class="co"># system.time() は、中の処理にかかった時間を測る</span></span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.021    0.004    0.029</code></pre>
+##    0.020    0.001    0.021</code></pre>
 <p>一瞬で終わります。では，まったく同じ計算を<strong>Rのループで</strong>書いてみます。</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># 同じ平均を、Rのループで1つずつ足して計算する</span></span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">system.time</span>({</span>
@@ -3115,7 +3115,7 @@ int main(void) {
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  s <span class="sc">/</span> <span class="fu">length</span>(x)</span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>})</span></code></pre></div>
 <pre><code>##   ユーザ システム     経過 
-##    0.280    0.003    0.285</code></pre>
+##    0.281    0.002    0.284</code></pre>
 <p>上の2つの「経過」を見比べてください。<strong>同じ計算でも，<code>mean()</code>
 のほうが明確に速く終わっています</strong>（実行環境によって数値は変わります）。</p>
 <p>理由は，<code>mean()</code>
@@ -4169,79 +4169,73 @@ RStudioで開いて，上から順に実行して確かめてください。</p>
 <td><code>length(iris$Sepal.Length)</code></td>
 </tr>
 <tr class="odd">
-<td><code>lm()</code></td>
-<td>回帰直線を当てはめる</td>
-<td><code>y ~ x</code> の形の式</td>
-<td><code>lm(Petal.Length ~ Sepal.Length, data = iris)</code></td>
-</tr>
-<tr class="even">
 <td><code>print()</code></td>
 <td>結果を表示する。行数を指定できる</td>
 <td>データ, <code>n = 行数</code>（<code>n = Inf</code> で全行）</td>
 <td><code>print(msleep, n = Inf)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>paste()</code></td>
 <td>文字列をつなげる</td>
 <td>つなげる値。<code>sep =</code> で区切り文字</td>
 <td><code>paste(&quot;A&quot;, &quot;B&quot;, sep = &quot;-&quot;)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>sum()</code></td>
 <td>合計</td>
 <td>数値の列</td>
 <td><code>sum(iris$Sepal.Length)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>min()</code></td>
 <td>最小値</td>
 <td>数値の列</td>
 <td><code>min(msleep$sleep_total)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>max()</code></td>
 <td>最大値</td>
 <td>数値の列</td>
 <td><code>max(msleep$sleep_total)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>summary()</code></td>
 <td>要約を表示する</td>
 <td>データフレーム，または分析結果</td>
 <td><code>summary(iris)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>median()</code></td>
 <td>中央値</td>
 <td>数値の列</td>
 <td><code>median(iris$Petal.Length)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sd()</code></td>
 <td>標準偏差</td>
 <td>数値の列。欠損があるときは <code>na.rm = TRUE</code></td>
 <td><code>sd(iris$Sepal.Length)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>var()</code></td>
 <td>分散</td>
 <td>数値の列</td>
 <td><code>var(iris$Sepal.Length)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>install.packages()</code></td>
 <td>パッケージを入れる（最初の1回だけ）</td>
 <td>パッケージ名。<strong>引用符あり</strong>（<code>library()</code>
 と逆）</td>
 <td><code>install.packages(&quot;tidyverse&quot;)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>example()</code></td>
 <td>ヘルプの Examples を実行する</td>
 <td>関数名</td>
 <td><code>example(sd)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>help()</code></td>
 <td>ヘルプを出す（<code>?</code> と同じ）</td>
 <td>関数名，または <code>package = &quot;パッケージ名&quot;</code></td>
