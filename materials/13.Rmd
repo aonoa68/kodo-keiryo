@@ -239,7 +239,7 @@ iris |>
 # 箱ひげ図で確認
 ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
   geom_boxplot() +
-  geom_jitter(width = 0.1, alpha = 0.3) +
+  geom_jitter(width = 0.1, height = 0, alpha = 0.3) +
   scale_fill_brewer(palette = "Set2") +
   labs(title = "種ごとのがく片の長さ",
        x = "種", y = "がく片の長さ (cm)") +
@@ -566,7 +566,7 @@ iris |>
 | `numeric()` | 数値を入れる空の入れ物を作る | 長さ（個数） | `numeric(10)` |
 | `rnorm()` | 正規分布の乱数を作る | 個数, `mean =`（既定0）, `sd =`（既定1） | `rnorm(50, mean = 10, sd = 2)` |
 | `min()` | 最小値 | 数値の列 | `min(msleep$sleep_total)` |
-| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。対応ありは `paired = TRUE` | `t.test(mpg ~ am, data = mtcars)` |
+| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。**対応ありは2つの列を並べる書き方でしか指定できません**（`t.test(後, 前, paired = TRUE)`） | `t.test(mpg ~ am, data = mtcars)` |
 | `anova()` | 結果を分散分析表にする | `aov()` や `lm()` の結果 | `anova(lm(weight ~ group, data = PlantGrowth))` |
 | `aov()` | 分散分析をする | `数値 ~ グループ`, `data =` | `aov(weight ~ group, data = PlantGrowth)` |
 | `c()` | 複数の値を1つに束ねる | 束ねたい値を `,` で並べる | `c(85, 72, 91)` |
@@ -578,7 +578,7 @@ iris |>
 | `ggplot()` | グラフの土台を作る | `data =` データ, `aes()` で軸の割り当て | `ggplot(iris, aes(x = Sepal.Length, y = Petal.Length))` |
 | `aes()` | 列をグラフの要素に割り当てる | `x =`, `y =`, `color =`, `fill =` など | `aes(x = Species, y = Petal.Length)` |
 | `geom_boxplot()` | 箱ひげ図を描く | 見た目の指定（省略可） | `geom_boxplot()` |
-| `geom_jitter()` | 点を少しずらして描く（重なり防止） | `width =`, `height =` | `geom_jitter(width = 0.1)` |
+| `geom_jitter()` | 点を少しずらして描く（重なり防止） | `width =`, `height =`。**`height = 0` を書かないと縦にもずれます** | `geom_jitter(width = 0.1, height = 0)` |
 | `scale_fill_brewer()` | 塗りつぶしの色をColorBrewerの組にする | `palette = "Set2"` など | `scale_fill_brewer(palette = "Set2")` |
 | `labs()` | タイトルや軸ラベルを付ける | `title =`, `x =`, `y =`, `color =`, `fill =` | `labs(title = "花びらの長さ", x = "種", y = "長さ (cm)")` |
 | `theme_bw()` | 白地に枠線の見た目にする | **何も入れません**（`base_family =` でフォント指定可） | `theme_bw()` |
@@ -587,7 +587,7 @@ iris |>
 | `shapiro.test()` | 正規性を検定する | 数値の列 | `shapiro.test(PlantGrowth$weight)` |
 | `bartlett.test()` | 等分散性を検定する | `数値 ~ グループ`, `data =` | `bartlett.test(weight ~ group, data = PlantGrowth)` |
 | `oneway.test()` | 等分散を仮定しない一元配置分散分析 | `数値 ~ グループ`, `data =`, `var.equal =` | `oneway.test(weight ~ group, data = PlantGrowth)` |
-| `round()` | 四捨五入する | 数値, 桁数（省略すると整数） | `round(3.14159, 2)` |
+| `round()` | 指定した桁に丸める | 数値, 桁数（省略すると整数）。端数がちょうど半分のときは**偶数側**に丸まります（`round(0.5)` は 0） | `round(3.14159, 2)` |
 | `sum()` | 合計 | 数値の列 | `sum(iris$Sepal.Length)` |
 | `geom_col()` | 値をそのまま棒の高さにする | `aes(y = 値)` が必要 | `geom_col()` |
 | `geom_errorbar()` | エラーバーを描く | `aes(ymin =, ymax =)`, `width =` | `geom_errorbar(aes(ymin = m - s, ymax = m + s), width = 0.2)` |

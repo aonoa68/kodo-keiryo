@@ -478,9 +478,9 @@ predict(model, newdata = new)
 | `cor.test()` | 相関係数の検定 | 2つの数値の列 | `cor.test(iris$Sepal.Length, iris$Petal.Length)` |
 | `table()` | 度数を数えてクロス表を作る | 1つまたは2つの列 | `table(mtcars$cyl, mtcars$am)` |
 | `chisq.test()` | カイ二乗検定 | クロス表。2×2では既定で連続性の補正が入る（`correct = FALSE` で外す） | `chisq.test(tab)` |
-| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。対応ありは `paired = TRUE` | `t.test(mpg ~ am, data = mtcars)` |
+| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。**対応ありは2つの列を並べる書き方でしか指定できません**（`t.test(後, 前, paired = TRUE)`） | `t.test(mpg ~ am, data = mtcars)` |
 | `set.seed()` | 乱数を毎回同じにする | 整数（何でもよい） | `set.seed(123)` |
-| `round()` | 四捨五入する | 数値, 桁数（省略すると整数） | `round(3.14159, 2)` |
+| `round()` | 指定した桁に丸める | 数値, 桁数（省略すると整数）。端数がちょうど半分のときは**偶数側**に丸まります（`round(0.5)` は 0） | `round(3.14159, 2)` |
 | `rnorm()` | 正規分布の乱数を作る | 個数, `mean =`（既定0）, `sd =`（既定1） | `rnorm(50, mean = 10, sd = 2)` |
 | `cor()` | 相関係数だけを出す（検定はしない） | 2つの数値の列。`method = "spearman"` で順位相関 | `cor(iris$Sepal.Length, iris$Petal.Length)` |
 | `rank()` | 値を小さい順の順位に変える | 数値の列。同じ値には平均順位が入る | `rank(mtcars$hp)` |

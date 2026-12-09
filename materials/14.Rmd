@@ -273,7 +273,7 @@ ggplot(tukey_df, aes(x = comparison, y = diff)) +
 # ggplot2で箱ひげ図を作成
 p_box <- ggplot(iris, aes(x = Species, y = Sepal.Length, fill = Species)) +
   geom_boxplot(outlier.shape = NA, alpha = 0.7) +
-  geom_jitter(width = 0.1, alpha = 0.3, size = 1.5) +
+  geom_jitter(width = 0.1, height = 0, alpha = 0.3, size = 1.5) +
   scale_fill_brewer(palette = "Set2") +
   labs(title = "種ごとのがく片の長さ（Tukey HSD: すべての群間に p < .001）",
        x = "種", y = "がく片の長さ (cm)") +
@@ -821,7 +821,7 @@ cor(mtcars$wt, mtcars$hp)
 | `coord_flip()` | 縦と横を入れ替える | **何も入れません** | `coord_flip()` |
 | `theme_bw()` | 白地に枠線の見た目にする | **何も入れません**（`base_family =` でフォント指定可） | `theme_bw()` |
 | `geom_boxplot()` | 箱ひげ図を描く | 見た目の指定（省略可） | `geom_boxplot()` |
-| `geom_jitter()` | 点を少しずらして描く（重なり防止） | `width =`, `height =` | `geom_jitter(width = 0.1)` |
+| `geom_jitter()` | 点を少しずらして描く（重なり防止） | `width =`, `height =`。**`height = 0` を書かないと縦にもずれます** | `geom_jitter(width = 0.1, height = 0)` |
 | `scale_fill_brewer()` | 塗りつぶしの色をColorBrewerの組にする | `palette = "Set2"` など | `scale_fill_brewer(palette = "Set2")` |
 | `theme()` | 細かい見た目を個別に変える | `axis.text = element_text(...)` など | `theme(axis.text = element_text(size = 12))` |
 | `group_by()` | グループに分ける | データ, 分ける基準の列 | `group_by(msleep, vore)` |
@@ -832,7 +832,7 @@ cor(mtcars$wt, mtcars$hp)
 | `mutate()` | 列を作る・書き換える | データ, `新しい列名 = 計算式` | `mutate(msleep, sleep_min = sleep_total * 60)` |
 | `across()` | 複数の列に同じ処理をかける | 列の選び方, かける関数 | `across(where(is.numeric), mean)` |
 | `where()` | 型で列を選ぶ | 判定する関数（`is.numeric` など） | `across(where(is.numeric), mean)` |
-| `round()` | 四捨五入する | 数値, 桁数（省略すると整数） | `round(3.14159, 2)` |
+| `round()` | 指定した桁に丸める | 数値, 桁数（省略すると整数）。端数がちょうど半分のときは**偶数側**に丸まります（`round(0.5)` は 0） | `round(3.14159, 2)` |
 | `bartlett.test()` | 等分散性を検定する | `数値 ~ グループ`, `data =` | `bartlett.test(weight ~ group, data = PlantGrowth)` |
 | `pairwise.t.test()` | 総当たりのt検定 | 数値の列, グループ, `p.adjust.method =`（既定 `"holm"`） | `pairwise.t.test(PlantGrowth$weight, PlantGrowth$group)` |
 | `anova()` | 結果を分散分析表にする | `aov()` や `lm()` の結果 | `anova(lm(weight ~ group, data = PlantGrowth))` |

@@ -4736,8 +4736,10 @@ m\,\chi^2\]</span></p>
 </tr>
 <tr class="even">
 <td><code>round()</code></td>
-<td>四捨五入する</td>
-<td>数値, 桁数（省略すると整数）</td>
+<td>指定した桁に丸める</td>
+<td>数値,
+桁数（省略すると整数）。端数がちょうど半分のときは<strong>偶数側</strong>に丸まります（<code>round(0.5)</code>
+は 0）</td>
 <td><code>round(3.14159, 2)</code></td>
 </tr>
 <tr class="odd">
