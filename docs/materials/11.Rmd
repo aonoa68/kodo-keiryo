@@ -532,7 +532,7 @@ head(sleep, 12)   # ID 1〜10 が group 1 と group 2 で2回ずつ出てきま�
 | `library()` | パッケージを読み込む | パッケージ名。**引用符なし** | `library(tidyverse)` |
 | `set.seed()` | 乱数を毎回同じにする | 整数（何でもよい） | `set.seed(123)` |
 | `tibble()` | 表をその場で作る | `列名 = 値` を並べる | `tibble(id = 1:3, score = c(5, 7, 9))` |
-| `round()` | 四捨五入する | 数値, 桁数（省略すると整数） | `round(3.14159, 2)` |
+| `round()` | 指定した桁に丸める | 数値, 桁数（省略すると整数）。端数がちょうど半分のときは**偶数側**に丸まります（`round(0.5)` は 0） | `round(3.14159, 2)` |
 | `rnorm()` | 正規分布の乱数を作る | 個数, `mean =`（既定0）, `sd =`（既定1） | `rnorm(50, mean = 10, sd = 2)` |
 | `summarise()` | グループごとに1行にまとめる | データ, `新しい列名 = 集計の式` | `summarise(msleep, 平均 = mean(sleep_total))` |
 | `mean()` | 平均 | 数値の列。欠損があるときは `na.rm = TRUE` | `mean(iris$Sepal.Length)` |
@@ -550,7 +550,7 @@ head(sleep, 12)   # ID 1〜10 が group 1 と group 2 で2回ずつ出てきま�
 | `labs()` | タイトルや軸ラベルを付ける | `title =`, `x =`, `y =`, `color =`, `fill =` | `labs(title = "花びらの長さ", x = "種", y = "長さ (cm)")` |
 | `theme_bw()` | 白地に枠線の見た目にする | **何も入れません**（`base_family =` でフォント指定可） | `theme_bw()` |
 | `theme()` | 細かい見た目を個別に変える | `axis.text = element_text(...)` など | `theme(axis.text = element_text(size = 12))` |
-| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。対応ありは `paired = TRUE` | `t.test(mpg ~ am, data = mtcars)` |
+| `t.test()` | t検定 | `数値 ~ グループ, data =` または2つの列。既定は**ウェルチ**。**対応ありは2つの列を並べる書き方でしか指定できません**（`t.test(後, 前, paired = TRUE)`） | `t.test(mpg ~ am, data = mtcars)` |
 | `pivot_wider()` | 縦長の表を横長にする | データ, `names_from =`, `values_from =` | `pivot_wider(dl, names_from = 時点, values_from = 値)` |
 | `head()` | 先頭の数行を取り出す | データ, 行数（省略すると6行） | `head(iris, 3)` |
 

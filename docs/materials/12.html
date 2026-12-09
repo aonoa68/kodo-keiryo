@@ -3565,8 +3565,7 @@ setosa です。 種ごとに分けて当てはめると，傾きは 0.13・0.69
 <td><code>t.test()</code></td>
 <td>t検定</td>
 <td><code>数値 ~ グループ, data =</code>
-または2つの列。既定は<strong>ウェルチ</strong>。対応ありは
-<code>paired = TRUE</code></td>
+または2つの列。既定は<strong>ウェルチ</strong>。<strong>対応ありは2つの列を並べる書き方でしか指定できません</strong>（<code>t.test(後, 前, paired = TRUE)</code>）</td>
 <td><code>t.test(mpg ~ am, data = mtcars)</code></td>
 </tr>
 <tr class="even">
@@ -3577,8 +3576,10 @@ setosa です。 種ごとに分けて当てはめると，傾きは 0.13・0.69
 </tr>
 <tr class="odd">
 <td><code>round()</code></td>
-<td>四捨五入する</td>
-<td>数値, 桁数（省略すると整数）</td>
+<td>指定した桁に丸める</td>
+<td>数値,
+桁数（省略すると整数）。端数がちょうど半分のときは<strong>偶数側</strong>に丸まります（<code>round(0.5)</code>
+は 0）</td>
 <td><code>round(3.14159, 2)</code></td>
 </tr>
 <tr class="even">

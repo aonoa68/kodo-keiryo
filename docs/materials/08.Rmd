@@ -520,7 +520,7 @@ cor.test(mtcars$___, mtcars$___)
 | `scale_color_brewer()` | 点や線の色をColorBrewerの組にする | `palette = "Dark2"` など | `scale_color_brewer(palette = "Dark2")` |
 | `cor()` | 相関係数を計算する | 2つの数値の列。欠損は `use = "complete.obs"` | `cor(iris$Sepal.Length, iris$Petal.Length)` |
 | `select()` | **列**を選ぶ | データ, 残す列名。頭に `-` で除外 | `select(msleep, name, vore)` |
-| `round()` | 四捨五入する | 数値, 桁数（省略すると整数） | `round(3.14159, 2)` |
+| `round()` | 指定した桁に丸める | 数値, 桁数（省略すると整数）。端数がちょうど半分のときは**偶数側**に丸まります（`round(0.5)` は 0） | `round(3.14159, 2)` |
 | `cor.test()` | 相関係数の検定 | 2つの数値の列 | `cor.test(iris$Sepal.Length, iris$Petal.Length)` |
 
 :::
