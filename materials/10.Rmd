@@ -401,15 +401,15 @@ t.test(mpg ~ am, data = mtcars, var.equal = TRUE)
 p値は，**得られたデータが帰無仮説とどれくらい整合しにくいか**を測る指標です。
 **「どのくらいの差か」は，p値からは分かりません。** それを表すのが効果量です。
 
-$$d = \frac{\bar{x}_1 - \bar{x}_2}{SD_{プール}}$$
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$$
 
-分母の $SD_{プール}$ は，**2群のばらつきを1つにまとめたもの**です。
+分母の $s_p$（**プールした標準偏差**。添字の $p$ は pooled の頭文字）は，**2群のばらつきを1つにまとめたもの**です。
 それぞれの群の**分散**を自由度 $n_i - 1$ で重みづけして平均し，その**平方根**を取ります
 （標準偏差のまま平均するのではありません）。
 
-$$SD_{プール} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}$$
+$$s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}$$
 
-下のコードは，この式をそのまま書いたものです。`var()` が $s^2$ にあたります。
+下のコードは，この式をそのまま書いたものです。`var()` が $s^2$ ，変数 `sd_pooled` が $s_p$ にあたります。
 
 ```{r}
 # Cohenの d を手動で計算
@@ -438,7 +438,7 @@ round(d, 2)
 
 効果量の式
 
-$$d = \frac{\bar{x}_1 - \bar{x}_2}{SD_{プール}}$$
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$$
 
 は，分子と分母が同じ単位です。割り算で単位が消えるので，$d$ は**単位のない数**になります。つまり「差は標準偏差いくつ分か」だけを表します。
 
@@ -456,7 +456,7 @@ $$t = d \times \sqrt{\frac{n_1 n_2}{n_1 + n_2}}$$
 - $t$ は $n$ を増やすと $\sqrt{n}$ におよそ比例して大きくなる（したがって $p$ は小さくなる）
 
 > **「$d$ の式には $n$ が入っていない」わけではありません。**
-> $d$ の分母 $SD_{プール}$ は，各群の分散を $n_1 - 1$，$n_2 - 1$ で重みづけした平均です。
+> $d$ の分母 $s_p$ は，各群の分散を $n_1 - 1$，$n_2 - 1$ で重みづけした平均です。
 > **$n$ は，この重みとして入っています。**
 > たとえば両群の平均とSDがまったく同じでも，人数比を 10:10 から 5:15 に変えるだけで
 > $d$ は $0.45$ から $0.37$ に動きます。
@@ -555,6 +555,85 @@ $t$ は3倍以上になるのに，$d$ はほとんど動きません。
 > $-7.2449 \pm 2.0982 \times 1.9232$ を計算すると $[-11.28,\ -3.21]$ となり，出力と一致します
 > （$-7.24 \pm 2.098 \times 1.923$ と2桁で計算すると下限が $-11.27$ になり，1つずれます）。
 > **自由度が大きくなるほど，この臨界値は 1.96 に近づきます。**
+
+**図にすると，信頼区間と検定が同じものだと分かります。**
+
+```{r echo=FALSE, fig.height=4.8, fig.width=8}
+# 95%信頼区間と，帰無仮説のもとでの分布を，同じ「平均差」の軸の上に重ねて描く
+ci_a <- mtcars$mpg[mtcars$am == 0]
+ci_m <- mtcars$mpg[mtcars$am == 1]
+ci_se   <- sqrt(var(ci_a) / length(ci_a) + var(ci_m) / length(ci_m))   # 1.9232
+ci_diff <- mean(ci_m) - mean(ci_a)                                     # 7.2449
+ci_df   <- unname(t.test(mpg ~ am, data = mtcars)$parameter)           # 18.3323
+ci_star <- qt(0.975, ci_df)                                            # 2.0982
+ci_half <- ci_star * ci_se                                             # 4.0353
+ci_lo <- ci_diff - ci_half; ci_hi <- ci_diff + ci_half
+
+ci_d <- data.frame(x = seq(-6.2, 13.2, length.out = 900))
+ci_d$y <- dt(ci_d$x / ci_se, ci_df) / ci_se
+ci_top <- dt(0, ci_df) / ci_se
+yCI <- ci_top * 1.42   # 信頼区間を描く高さ
+
+ggplot(ci_d, aes(x, y)) +
+  geom_area(data = subset(ci_d, x <= -ci_half), fill = "grey80") +
+  geom_area(data = subset(ci_d, x >=  ci_half), fill = "grey80") +
+  geom_line(linewidth = 0.8) +
+  geom_vline(xintercept = 0, linetype = "22", color = "grey40") +
+  annotate("segment", x = c(-ci_half, ci_half), xend = c(-ci_half, ci_half),
+           y = 0, yend = ci_top * 1.05, color = "grey30", linetype = "22") +
+  annotate("text", x = ci_half,  y = ci_top * 1.10, label = "臨界値 +4.04", size = 3.0, color = "grey25") +
+  annotate("text", x = -ci_half, y = ci_top * 1.10, label = "臨界値 −4.04", size = 3.0, color = "grey25") +
+  annotate("text", x =  5.6, y = ci_top * 0.13, label = "棄却域\n2.5%", size = 2.9, color = "grey25") +
+  annotate("text", x = -5.3, y = ci_top * 0.13, label = "棄却域\n2.5%", size = 2.9, color = "grey25") +
+  annotate("text", x = 0, y = ci_top * 0.55, label = "帰無仮説が正しいときの\n平均差の分布", size = 3.0) +
+  annotate("segment", x = 0, xend = ci_half, y = ci_top * 0.30, yend = ci_top * 0.30,
+           arrow = arrow(ends = "both", length = unit(0.10, "cm")), color = "grey20") +
+  annotate("text", x = ci_half / 2, y = ci_top * 0.37, label = "t* × SE = 4.04",
+           size = 3.0, color = "grey20") +
+  annotate("segment", x = ci_diff, xend = ci_diff, y = 0, yend = yCI,
+           color = "tomato", linetype = "22", linewidth = 0.6) +
+  annotate("text", x = ci_diff, y = ci_top * 0.80, label = "観測された平均差 7.24\n（棄却域の中）",
+           color = "tomato", size = 3.0, hjust = -0.05) +
+  annotate("segment", x = ci_lo, xend = ci_hi, y = yCI, yend = yCI,
+           color = "tomato", linewidth = 1.1) +
+  annotate("segment", x = c(ci_lo, ci_hi), xend = c(ci_lo, ci_hi),
+           y = yCI - ci_top * 0.055, yend = yCI + ci_top * 0.055,
+           color = "tomato", linewidth = 1.1) +
+  annotate("point", x = ci_diff, y = yCI, color = "tomato", size = 2.4) +
+  annotate("text", x = ci_diff, y = yCI + ci_top * 0.17,
+           label = "95%信頼区間  [3.21, 11.28]　中心は平均差 7.24",
+           color = "tomato", size = 3.2) +
+  annotate("segment", x = ci_diff, xend = ci_hi, y = yCI - ci_top * 0.16, yend = yCI - ci_top * 0.16,
+           arrow = arrow(ends = "both", length = unit(0.10, "cm")), color = "tomato") +
+  annotate("text", x = (ci_diff + ci_hi) / 2, y = yCI - ci_top * 0.28,
+           label = "半幅 = t* × SE = 4.04", color = "tomato", size = 3.0) +
+  annotate("text", x = 0, y = yCI + ci_top * 0.17, label = "差 0 ",
+           hjust = 1, size = 3.0, color = "grey35") +
+  scale_x_continuous(breaks = round(c(-ci_half, 0, ci_lo, ci_half, ci_diff, ci_hi), 2)) +
+  labs(title = "信頼区間と検定は，同じ1本の長さを別の場所で使っている",
+       subtitle = "横軸はどちらも「2群の平均差 (mpg)」。t* × SE = 4.04 が，下では0からの距離，上では区間の半幅",
+       x = "2群の平均差（マニュアル − オートマ, mpg）", y = NULL) +
+  expand_limits(y = yCI + ci_top * 0.30) +
+  theme_bw() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+        panel.grid.minor = element_blank(), axis.text.x = element_text(size = 7.5))
+```
+
+**$t^{*} \times SE = 4.04$ という長さが，図の中に2回出てきます。**
+下では「0から臨界値まで」の距離として，上では「信頼区間の半幅」として使われています。
+**同じ長さなので，次の2つは必ず一致します。**
+
+- 平均差が臨界値より外 → **有意**
+- 信頼区間が 0 をまたがない → **有意**
+
+平均差 $7.24$ は臨界値 $4.04$ より外にあり，区間 $[3.21,\ 11.28]$ も 0 をまたいでいません。
+**どちらから見ても同じ結論**になります。もし平均差が $4.04$ より内側だったら，
+そのときは区間のほうが 0 をまたぎます。
+
+> **向きについて。** この図は §6 の報告文に合わせて「マニュアル − オートマ」で描いています。
+> §3 の出力 $[-11.28,\ -3.21]$ は，同じ区間を「オートマ − マニュアル」の向きで書いたものです。
+> 符号が全部ひっくり返るだけで，0 をまたぐかどうかは変わりません。
+
 
 ---
 
@@ -672,6 +751,21 @@ $t$ と $p$ はどうなりますか。
 
 **(b)** 実際にデータから半分を取り出した場合は，(a) と何が違いますか。
 **取り出した標本では，$d$ も変わります。**平均も標準偏差も，取り直せば動くからです。
+
+---
+
+### 模範解答
+
+演習1〜4の解答例を置いてあります。自分で解いたあとに見てください。
+
+> **演習5（発展）は，選んだデータによって答えが変わります。**
+> 解答例には `ToothGrowth` を選んだ場合を載せてありますが，
+> 別のデータを選んだ人は，**書いたコードが動けばそれが正解**です。
+
+**→ [第10回 演習の模範解答（`.R` ファイル）](10_model_answer.R)**
+
+> ブラウザで中身が表示されます。保存するときは右クリック →「リンク先を別名で保存」。
+> RStudioで開いて，**全選択して `Ctrl + Enter`** で実行して確かめてください。
 
 ---
 
