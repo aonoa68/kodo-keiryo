@@ -86,7 +86,7 @@ ISBN 978-4-297-12170-9
 | 8 | **11/20** | データを分析する(1)：相関分析と散布図　**【遠隔オンデマンド】** | [HTML](materials/08.html) ・ [Rmd](materials/08.Rmd)<br>[演習の模範解答](materials/08_model_answer.R) | [相関と因果](https://aonoa68.github.io/teaching/guide/correlation/) |
 | **7** | **11/27** | **習熟度確認と復習(1)**：可視化・整形までの操作確認（**習熟度確認テスト1**を実施） | [HTML](materials/07.html) ・ [Rmd](materials/07.Rmd) | — |
 | 9 | 12/4 | データを分析する(2)：カテゴリデータの分析（カイ二乗検定） | [HTML](materials/09.html) ・ [Rmd](materials/09.Rmd)<br>[演習の模範解答](materials/09_model_answer.R) | [仮説検定とp値](https://aonoa68.github.io/teaching/guide/testing/) |
-| 10 | 12/11 | データを分析する(3)：2群の平均値の比較（t検定） | [HTML](materials/10.html) ・ [Rmd](materials/10.Rmd) | [仮説検定とp値](https://aonoa68.github.io/teaching/guide/testing/) |
+| 10 | 12/11 | データを分析する(3)：2群の平均値の比較（t検定） | [HTML](materials/10.html) ・ [Rmd](materials/10.Rmd)<br>[演習の模範解答](materials/10_model_answer.R) | [仮説検定とp値](https://aonoa68.github.io/teaching/guide/testing/) |
 | 11 | 12/18 | データを分析する(4)：対応のあるt検定とデータ構造 | [HTML](materials/11.html) ・ [Rmd](materials/11.Rmd) | [仮説検定とp値](https://aonoa68.github.io/teaching/guide/testing/) |
 | **12** | 12/25 | **習熟度確認と復習(2)**：基礎的推測統計の実行 | [HTML](materials/12.html) ・ [Rmd](materials/12.Rmd) | — |
 | 13 | 1/8 | 分散分析(1)：一元配置分散分析の考え方 | [HTML](materials/13.html) ・ [Rmd](materials/13.Rmd) | [仮説検定とp値](https://aonoa68.github.io/teaching/guide/testing/) |
