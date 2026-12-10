@@ -383,6 +383,17 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 $t$ 分布を見つけたのは **ウィリアム・シーリー・ゴセット**（William Sealy Gosset, 1876–1937）で，
 1908年の論文「The probable error of a mean」（*Biometrika* 6巻1号 1–25頁）です。
 
+> **この論文は，いまでも読めます。**
+>
+> - 全文PDF（ヨーク大学 数学科の統計学古典アーカイブ）：<https://www.york.ac.uk/depts/maths/histstat/student.pdf>
+> - JSTOR：<https://www.jstor.org/stable/2331554>（大学のネットワークから）
+> - DOI：[10.1093/biomet/6.1.1](https://doi.org/10.1093/biomet/6.1.1)
+>
+> 全25ページで，著者名のところには `STUDENT` とだけ書かれています。
+> 記号は現代と違い，1行目から「どんな実験も，同じ条件で行いうる実験の『母集団』から
+> 引いた1個体と見なせる」と始まります。**この回でやっていることの出発点が，そのまま書いてあります。**
+> なお *Biometrika* はいまも続いていて，2026年で第113巻です。
+
 **ゴセットは統計学者ではなく，ダブリンのギネス醸造所の技術者でした。**
 大麦の品種や麦芽の品質を比べるのに，**サンプルが数個しか取れない**という実務上の問題があり，
 大標本を前提にした当時の統計学では手が出ませんでした。
