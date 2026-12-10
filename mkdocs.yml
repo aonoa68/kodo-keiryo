@@ -3,6 +3,12 @@ site_description: 北海道大学 文学部 専門科目「行動計量学（行
 site_author: 小野原 彩香
 site_url: https://aonoa68.github.io/kodo-keiryo/
 
+# 点検メモなどの内部文書は公開サイトに出さない（2026-12-11）
+# MkDocs は docs/ 下の .md を nav に無くてもページにし、サイト内検索にも載せる。
+# ここに書いたパターン（.gitignore と同じ書き方）だけがビルドから外れる。
+exclude_docs: |
+  _review/
+
 theme:
   name: material
   language: ja
