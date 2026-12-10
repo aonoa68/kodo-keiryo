@@ -93,7 +93,52 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{SE_{\bar{x}_1 - \bar{x}_2}}$$
 > その幅で平均差を割ることで，**「ふだんの揺れの何個分ずれているか」**を測っています。
 > 作り方は下の導出①にあります。
 
-→ **$|t|$ が大きいほど，観測された平均差が標準誤差に比べて大きい**ことを表します。
+**図で見ます。** 同じ平均に，2種類の「幅」を描きました。
+
+```{r echo=FALSE, fig.height=4.2}
+# 各群の平均・SD・SE を計算して，2種類のエラーバーを並べて描く
+mt_f <- mtcars |>
+  mutate(am = factor(am, levels = c(0, 1), labels = c("オートマ", "マニュアル")))
+
+st_f <- mt_f |>
+  group_by(am) |>
+  summarise(n = n(), m = mean(mpg), sd = sd(mpg), .groups = "drop") |>
+  mutate(se = sd / sqrt(n), xi = as.numeric(am))
+
+bars_f <- st_f |>
+  select(am, xi, m, sd, se) |>
+  pivot_longer(c(sd, se), names_to = "k", values_to = "w") |>
+  mutate(種類 = factor(k, levels = c("sd", "se"),
+                       labels = c("± SD（データそのものの幅）", "± SE（平均の揺れの幅）")),
+         x = xi + ifelse(k == "sd", -0.17, 0.17))
+
+ggplot() +
+  geom_jitter(data = mt_f, aes(x = as.numeric(am), y = mpg),
+              width = 0.05, height = 0, color = "grey65", size = 1.6) +
+  geom_errorbar(data = bars_f, aes(x = x, ymin = m - w, ymax = m + w, color = 種類),
+                width = 0.12, linewidth = 0.9) +
+  geom_point(data = bars_f, aes(x = x, y = m, color = 種類), size = 2.2) +
+  scale_color_manual(values = c("grey35", "tomato")) +
+  scale_x_continuous(breaks = 1:2, labels = levels(mt_f$am), limits = c(0.55, 2.45)) +
+  labs(title = "同じ平均に，2種類の「幅」を描いた図",
+       subtitle = "灰色の点は32台の実測値。中央の点はその群の平均",
+       x = NULL, y = "燃費 (mpg)", color = NULL) +
+  theme_bw() +
+  theme(legend.position = "top")
+```
+
+**灰色の幅（±SD）は点の散らばりとほぼ重なります。** データそのもののばらつきを描いているので当然です。
+**赤い幅（±SE）はずっと狭い。** こちらは「平均という1つの数がどれくらい揺れるか」なので，
+データの幅を $\sqrt{n}$ で割った大きさになります。オートマは $SD = 3.83$ を $\sqrt{19} = 4.36$ で割って $SE = 0.88$，
+マニュアルは $SD = 6.17$ を $\sqrt{13} = 3.61$ で割って $SE = 1.71$ です。
+
+> **データを増やしても SD は狭くなりませんが，SE は狭くなります。**
+> 台数を増やしても車ごとの燃費の違いはなくなりません（SDはそのまま）。
+> 一方で，平均の値は台数が増えるほど安定します（SEは狭くなる）。
+> t検定の分母に来るのは**赤いほう**です。
+
+
+→ **$|t|$（$t$ の絶対値。符号を外した大きさ）が大きいほど，観測された平均差が標準誤差に比べて大きい**ことを表します。
 同じ自由度なら，$|t|$ が大きいほど $p$ は小さくなります。
 
 > **$t$ の大きさは「差の大きさ」ではありません。** 分母の標準誤差に対して
@@ -121,6 +166,53 @@ $$SE_{\bar{x}_1 - \bar{x}_2} = \sqrt{SE_1^2 + SE_2^2} = \sqrt{\frac{s_1^2}{n_1} 
 $$SE_{\bar{x}_1 - \bar{x}_2} = \sqrt{0.8796^2 + 1.7103^2} = 1.9232$$
 
 平均差 $7.2449$ をこれで割ると $7.2449 / 1.9232 = 3.7671$ となり，あとで `t.test()` が返す $t = -3.7671$ の絶対値と一致します（符号は引き算の向きの違いです）。
+
+**この 1.92 が，グラフのどこの幅なのか。** 平均差そのものを横軸に取って描きます。
+
+```{r echo=FALSE, fig.height=4.2, fig.width=7.5}
+# 帰無仮説のもとで平均差が取りうる値の分布（中心0，広がりSE，自由度18.33のt分布）
+mpg_a  <- mtcars$mpg[mtcars$am == 0]
+mpg_m  <- mtcars$mpg[mtcars$am == 1]
+se_d <- sqrt(var(mpg_a) / length(mpg_a) + var(mpg_m) / length(mpg_m))   # 1.9232
+diff_obs  <- mean(mpg_m) - mean(mpg_a)                               # 7.2449
+df_w <- t.test(mpg ~ am, data = mtcars)$parameter       # 18.3323
+
+dens_d <- data.frame(x = seq(-3.6 * se_d, 4.8 * se_d, length.out = 800))
+dens_d$y <- dt(dens_d$x / se_d, df_w) / se_d
+top_d <- dt(0, df_w) / se_d
+
+ggplot(dens_d, aes(x, y)) +
+  geom_area(data = subset(dens_d, x >= -se_d & x <= se_d), fill = "grey78") +
+  geom_line(linewidth = 0.8) +
+  annotate("segment", x = 0, xend = se_d, y = top_d * 0.30, yend = top_d * 0.30,
+           arrow = arrow(ends = "both", length = unit(0.10, "cm")), color = "grey20") +
+  annotate("text", x = se_d * 0.5, y = top_d * 0.37, label = "SE 1個分\n1.92",
+           size = 3.1, color = "grey20") +
+  geom_vline(xintercept = diff_obs, color = "tomato", linewidth = 0.9) +
+  annotate("text", x = diff_obs, y = top_d * 0.95, label = "実際に観測された平均差 7.24 ",
+           color = "tomato", hjust = 1, size = 3.5) +
+  annotate("segment", x = 0, xend = diff_obs, y = top_d * 0.72, yend = top_d * 0.72,
+           arrow = arrow(ends = "both", length = unit(0.12, "cm")), color = "tomato") +
+  annotate("text", x = diff_obs / 2, y = top_d * 0.79, label = "SE の 3.77 個分 ＝ t の値",
+           color = "tomato", size = 3.5) +
+  scale_x_continuous(breaks = se_d * (-3:4),
+                     labels = paste0(-3:4, "SE\n(", round(se_d * (-3:4), 2), ")")) +
+  labs(title = "帰無仮説が正しいとき，平均差はこの幅で揺れる",
+       subtitle = "山は「母平均に差はない」としたときに平均差が取りうる値の分布。灰色が ±1SE",
+       x = "2群の平均差 (mpg)", y = NULL) +
+  theme_bw() +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+        panel.grid.minor = element_blank())
+```
+
+**横軸の目盛りが「SE 何個分」になっています。** 帰無仮説のもとでは平均差は0のあたりで揺れ，
+その揺れ幅の単位が $SE = 1.92$ です。実際に観測された $7.24$ は，その**3.77個分**の位置にあります。
+**この「何個分」が $t$ の値そのものです。** 山のほとんどが $\pm 2SE$ の内側に収まっているのに，
+観測値はその外側にあります。だから $p$ が小さくなります。
+
+> 山の形は，正規分布ではなく**自由度 18.33 の $t$ 分布**です（Welch法が使う分布）。
+> 自由度が大きいほど正規分布に近づきます。
+
 
 > **この式は「2群が独立」を使っています。**
 > 同じ人を2回測ったデータ（前後比較など）では2つの測定が独立ではないので，この足し算は成り立ちません。その場合は先に差を取って1標本として扱います（第11回の対応のあるt検定）。
