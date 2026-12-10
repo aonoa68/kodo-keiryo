@@ -266,6 +266,68 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
 
 たまたま $s$ が小さめに出た標本では，分子が普通でも比が大きくなります。この「分母のブレ」のぶんだけ，$t$ の分布は正規分布より**裾が重く**なります。標本が小さいほど $s$ が当てにならないので，裾はさらに重くなります。これを表すのが**自由度**です。自由度が大きくなると $t$ 分布は標準正規分布に近づき，$n$ が十分大きければ違いは実用上なくなります。
 
+**実際に自由度を動かして確かめます。**
+
+```{r echo=FALSE, fig.height=4.2, fig.width=8}
+# 自由度を変えた t 分布と，標準正規分布を重ねる。右は裾だけ拡大したもの
+tn_df <- c(1, 3, 10, 30)
+tn_x  <- seq(-4.2, 4.2, length.out = 900)
+
+tn_cur <- expand_grid(自由度 = tn_df, x = tn_x) |>
+  mutate(y = dt(x, 自由度),
+         分布 = factor(paste0("t 分布（自由度 ", 自由度, "）"),
+                       levels = paste0("t 分布（自由度 ", tn_df, "）")))
+tn_nor <- data.frame(x = tn_x, y = dnorm(tn_x))
+
+tn_mk <- function(lo, hi, lab) {
+  bind_rows(
+    filter(tn_cur, x >= lo, x <= hi) |> mutate(panel = lab),
+    filter(tn_nor, x >= lo, x <= hi) |> mutate(panel = lab, 分布 = NA))
+}
+tn_all <- bind_rows(tn_mk(-4.2, 4.2, "全体"), tn_mk(1.6, 4.2, "右の裾を拡大")) |>
+  mutate(panel = factor(panel, levels = c("全体", "右の裾を拡大")))
+
+ggplot() +
+  geom_line(data = filter(tn_all, is.na(分布)), aes(x, y),
+            color = "black", linetype = "22", linewidth = 0.9) +
+  geom_line(data = filter(tn_all, !is.na(分布)), aes(x, y, color = 分布), linewidth = 0.8) +
+  facet_wrap(~ panel, scales = "free") +
+  scale_color_manual(values = c("#f4a582", "#e8723c", "#b2401f", "#5e1f0c")) +
+  labs(title = "自由度を大きくすると，t 分布は標準正規分布に重なっていく",
+       subtitle = "黒い破線が標準正規分布。自由度が小さいほど裾が重く，中央が低い",
+       x = "標準化した値", y = NULL, color = NULL) +
+  theme_bw() +
+  theme(legend.position = "top", axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(), panel.grid.minor = element_blank())
+```
+
+**違いが出るのは裾です。** 中央付近は自由度10でもほとんど重なっていますが，
+右のパネル（$1.6$ より外側を拡大したもの）を見ると，自由度が小さいほど曲線が上にあります。
+**同じだけ外れた値が，自由度の小さい $t$ 分布では「ありうること」として残る**ということです。
+だから同じ $|t|$ でも，自由度が小さいほど $p$ は大きくなります。
+
+この違いは，両側5%の**臨界値**（その外側に5%が残る位置）を並べると数で見えます。
+
+| 自由度 | 両側5%の臨界値 |
+|---|---|
+| 1 | 12.706 |
+| 3 | 3.182 |
+| 5 | 2.571 |
+| 10 | 2.228 |
+| **18.33（この回のWelch法）** | **2.098** |
+| 30 | 2.042 |
+| 60 | 2.000 |
+| 120 | 1.980 |
+| 標準正規分布（$\infty$） | **1.960** |
+
+**自由度30を超えたあたりから，1.96との差は数%になります。** 大標本で正規分布を代わりに使うことがあるのはこのためです。
+逆に自由度が1桁のときは差が大きく，自由度1では臨界値が12.7と桁が違います。
+**標本が小さいときに「とりあえず1.96」としてはいけない**のは，この表の上のほうを見れば分かります。
+
+> 自分で確かめるには `qt(0.975, 自由度)` を実行してください。
+> `qt(0.975, 30)` は $2.042$，`qnorm(0.975)` は $1.960$ を返します。
+
+
 > **Student法とWelch法で，ここが違います。**
 > 独立な正規母集団で**等分散**を仮定するStudent法では，上の統計量は**厳密に** $t$ 分布に従います。
 > この授業で使う**Welch法**では，統計量が厳密に $t$ 分布に従うわけではなく，
