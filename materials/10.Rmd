@@ -268,23 +268,7 @@ $$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
 
 **自由度を動かして確かめてください。** つまみを左右に動かすと，オレンジの曲線（$t$ 分布）が変わります。
 
-<div id="tslider" style="border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:1em 0;background:#fcfcfc">
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-<label for="tsl" style="font-weight:600;white-space:nowrap">自由度</label>
-<input id="tsl" type="range" min="1" max="120" step="1" value="5" style="flex:1 1 220px;min-width:180px">
-<span id="tslv" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:3.2em;text-align:right">5</span>
-</div>
-<div id="tslr" style="font-size:.92em;color:#333;margin-bottom:2px"></div>
-<div style="font-size:.85em;color:#666;margin-bottom:6px">
-オレンジの実線＝ t 分布，黒い破線＝標準正規分布。
-左の図の縦線は，オレンジがその自由度の臨界値，灰色の点線が 1.96 です。
-</div>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<svg id="tsA" viewBox="0 0 370 230" style="flex:1 1 320px;min-width:280px;background:#fff;border:1px solid #eee"></svg>
-<svg id="tsB" viewBox="0 0 370 230" style="flex:1 1 320px;min-width:280px;background:#fff;border:1px solid #eee"></svg>
-</div>
-<noscript><p style="color:#a00;margin:.6em 0 0">この図はブラウザ上で描いています。表示されない場合は，下の臨界値の表で同じことが確かめられます。</p></noscript>
-</div>
+<div id="tslider" style="border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:1em 0;background:#fcfcfc"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><label for="tsl" style="font-weight:600;white-space:nowrap">自由度</label><input id="tsl" type="range" min="1" max="120" step="1" value="5" style="flex:1 1 220px;min-width:180px"><span id="tslv" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:3.2em;text-align:right">5</span></div><div id="tslr" style="font-size:.92em;color:#333;margin-bottom:2px"></div><div style="font-size:.85em;color:#666;margin-bottom:6px">オレンジの実線＝ t 分布，黒い破線＝標準正規分布。左の図の縦線は，オレンジがその自由度の臨界値，灰色の点線が 1.96 です。</div><div style="display:flex;gap:10px;flex-wrap:wrap"><svg id="tsA" viewBox="0 0 370 230" style="flex:1 1 320px;min-width:280px;background:#fff;border:1px solid #eee"></svg><svg id="tsB" viewBox="0 0 370 230" style="flex:1 1 320px;min-width:280px;background:#fff;border:1px solid #eee"></svg></div><noscript><p style="color:#a00;margin:.6em 0 0">この図はブラウザ上で描いています。表示されない場合は，下の臨界値の表で同じことが確かめられます。</p></noscript></div>
 <script>
 (function(){
 var TSTAR = [12.7062,4.3027,3.1824,2.7764,2.5706,2.4469,2.3646,2.3060,2.2622,2.2281,2.2010,2.1788,2.1604,2.1448,2.1314,2.1199,2.1098,2.1009,2.0930,2.0860,2.0796,2.0739,2.0687,2.0639,2.0595,2.0555,2.0518,2.0484,2.0452,2.0423,2.0395,2.0369,2.0345,2.0322,2.0301,2.0281,2.0262,2.0244,2.0227,2.0211,2.0195,2.0181,2.0167,2.0154,2.0141,2.0129,2.0117,2.0106,2.0096,2.0086,2.0076,2.0066,2.0057,2.0049,2.0040,2.0032,2.0025,2.0017,2.0010,2.0003,1.9996,1.9990,1.9983,1.9977,1.9971,1.9966,1.9960,1.9955,1.9949,1.9944,1.9939,1.9935,1.9930,1.9925,1.9921,1.9917,1.9913,1.9908,1.9905,1.9901,1.9897,1.9893,1.9890,1.9886,1.9883,1.9879,1.9876,1.9873,1.9870,1.9867,1.9864,1.9861,1.9858,1.9855,1.9853,1.9850,1.9847,1.9845,1.9842,1.9840,1.9837,1.9835,1.9833,1.9830,1.9828,1.9826,1.9824,1.9822,1.9820,1.9818,1.9816,1.9814,1.9812,1.9810,1.9808,1.9806,1.9804,1.9803,1.9801,1.9799];
