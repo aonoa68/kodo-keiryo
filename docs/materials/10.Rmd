@@ -110,27 +110,35 @@ bars_f <- st_f |>
   pivot_longer(c(sd, se), names_to = "k", values_to = "w") |>
   mutate(種類 = factor(k, levels = c("sd", "se"),
                        labels = c("± SD（データそのものの幅）", "± SE（平均の揺れの幅）")),
-         x = xi + ifelse(k == "sd", -0.17, 0.17))
+         x = xi + ifelse(k == "sd", 0, 0.34))
 
 ggplot() +
+  # まず実測値。±SD のバーはこの点の上に重ねて描く
   geom_jitter(data = mt_f, aes(x = as.numeric(am), y = mpg),
-              width = 0.05, height = 0, color = "grey65", size = 1.6) +
+              width = 0.085, height = 0, color = "grey70", size = 1.7) +
   geom_errorbar(data = bars_f, aes(x = x, ymin = m - w, ymax = m + w, color = 種類),
-                width = 0.12, linewidth = 0.9) +
-  geom_point(data = bars_f, aes(x = x, y = m, color = 種類), size = 2.2) +
-  scale_color_manual(values = c("grey35", "tomato")) +
-  scale_x_continuous(breaks = 1:2, labels = levels(mt_f$am), limits = c(0.55, 2.45)) +
+                width = 0.20, linewidth = 1.0) +
+  geom_point(data = bars_f, aes(x = x, y = m, color = 種類), size = 2.4) +
+  scale_color_manual(values = c("grey25", "tomato")) +
+  scale_x_continuous(breaks = 1:2 + 0.17, labels = levels(mt_f$am), limits = c(0.6, 2.62)) +
   labs(title = "同じ平均に，2種類の「幅」を描いた図",
-       subtitle = "灰色の点は32台の実測値。中央の点はその群の平均",
+       subtitle = "灰色の点は32台の実測値。±SD は点の上に重ねて，±SE は右にずらして描いた",
        x = NULL, y = "燃費 (mpg)", color = NULL) +
   theme_bw() +
   theme(legend.position = "top")
 ```
 
-**灰色の幅（±SD）は点の散らばりとほぼ重なります。** データそのもののばらつきを描いているので当然です。
-**赤い幅（±SE）はずっと狭い。** こちらは「平均という1つの数がどれくらい揺れるか」なので，
+**灰色の幅（±SD）は，点の散らばりと同じ範囲に重ねて描いてあります。** データそのもののばらつきを測った数なので，
+点の散らばりと同じ目盛りで読める幅です。ただし**全部の点が入るわけではありません。**
+平均 ±1SD に入るのはオートマで19台中12台，マニュアルで13台中9台で，どちらもおよそ3分の2です。
+外側にはみ出す点があるのが普通です。
+
+**赤い幅（±SE）はずっと狭く，点の散らばりとは無関係の場所に見えます。**
+こちらは「平均という1つの数がどれくらい揺れるか」なので，
 データの幅を $\sqrt{n}$ で割った大きさになります。オートマは $SD = 3.83$ を $\sqrt{19} = 4.36$ で割って $SE = 0.88$，
 マニュアルは $SD = 6.17$ を $\sqrt{13} = 3.61$ で割って $SE = 1.71$ です。
+**点が1つも入らないくらい狭いこともあります。それで正しいのです。**
+SE は「データがどこにあるか」ではなく「平均という計算結果がどれくらい当てにならないか」を描いた幅だからです。
 
 > **データを増やしても SD は狭くなりませんが，SE は狭くなります。**
 > 台数を増やしても車ごとの燃費の違いはなくなりません（SDはそのまま）。
