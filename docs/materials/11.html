@@ -3518,25 +3518,115 @@ border-radius: 0px;
 <p>上の2つの方法で，<span class="math inline">\(t\)</span>
 値，自由度，<span class="math inline">\(p\)</span>
 値，信頼区間が一致しました。その理由を式で確かめます。</p>
+<p>ここは「差」という言葉が何を指しているのかを整理すると分かりやすくなります。</p>
+<p><strong>① まず、15人それぞれの差を求める</strong></p>
+<p>今回の睡眠データは、次のようになっています。</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th align="right">前</th>
+<th align="right">後</th>
+<th align="right">差 <span class="math inline">\(d_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td align="right">7.1</td>
+<td align="right">8.2</td>
+<td align="right">1.1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td align="right">5.5</td>
+<td align="right">6.2</td>
+<td align="right">0.7</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td align="right">6.3</td>
+<td align="right">5.8</td>
+<td align="right">−0.5</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td align="right">…</td>
+<td align="right">…</td>
+<td align="right">…</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td align="right">5.9</td>
+<td align="right">6.4</td>
+<td align="right">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>ここで、<strong>右端の「差」の列だけを取り出して、普通の1変数のデータとして扱います。</strong></p>
+<p><strong>② 差の平均と標準偏差を求める</strong></p>
+<p>この15個の差について、平均と標準偏差を計算します。</p>
+<table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>意味</th>
+<th>Rコード</th>
+<th align="right">計算結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\bar{d}\)</span></td>
+<td>差の平均</td>
+<td><code>mean(diff_sleep)</code></td>
+<td align="right">0.6267</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_d\)</span></td>
+<td>差の標準偏差</td>
+<td><code>sd(diff_sleep)</code></td>
+<td align="right">0.6703</td>
+</tr>
+</tbody>
+</table>
+<p>つまり、</p>
+<ul>
+<li><strong>平均</strong>は、睡眠時間が平均して何時間増えたか</li>
+<li><strong>標準偏差</strong>は、睡眠時間の増減にどれくらい個人差があるか</li>
+</ul>
+<p>を表しています。</p>
+<p><strong>③ 第10回の標準誤差の公式を使う</strong></p>
+<p>第10回で、標本平均の標準誤差を学びました。</p>
+<p><span class="math display">\[SE_{\bar{x}}=\frac{s_x}{\sqrt{n}}\]</span></p>
+<p>今回は、分析する変数が <span class="math inline">\(x\)</span> から
+<span class="math inline">\(d\)</span>（差）に変わったので、</p>
+<p><span class="math display">\[SE_{\bar{d}}=\frac{s_d}{\sqrt{n}}\]</span></p>
+<p>となります。</p>
+<p>実際に代入すると、</p>
+<p><span class="math display">\[SE_{\bar{d}}=\frac{0.6703}{\sqrt{15}}\approx
+0.1731\]</span></p>
+<p>です。</p>
+<p><strong>④ t値を求める</strong></p>
+<p>帰無仮説は「差の母平均は0である」ですから、</p>
+<p><span class="math display">\[t=\frac{\bar{d}-0}{s_d/\sqrt{n}}\approx
+3.62\]</span></p>
+<p>となります。</p>
+<p>要するに、<strong>対応のあるt検定とは、前後の差という新しい変数を作り、その変数の母平均が0かどうかを検定すること</strong>です。</p>
+<blockquote>
+<p><strong>式とRの出力を照らし合わせる</strong></p>
 <p>各人 <span class="math inline">\(i\)</span>
-のプログラム後の睡眠時間を <span class="math inline">\(x_i\)</span>，前の睡眠時間を <span class="math inline">\(y_i\)</span> とし，次のように差を作ります。</p>
-<p><span class="math display">\[d_i = x_i - y_i \quad (i = 1, \dots,
-n)\]</span></p>
-<p>この <span class="math inline">\(d_1, \dots, d_n\)</span>
-を1つの標本として扱います。帰無仮説は「<strong>差の母平均が0である</strong>」です。</p>
-<p><span class="math display">\[H_0 : \mu_d = 0\]</span></p>
-<p>個人ごとに増減があっても，母平均が0ということはありえます。第10回で学んだ平均の標準誤差の考え方を，今度はこの差に使います。差の標本平均を
-<span class="math inline">\(\bar{d}\)</span>，差の標本標準偏差を <span class="math inline">\(s_d\)</span> とすると，</p>
-<p><span class="math display">\[t = \frac{\bar{d}}{SE_{\bar{d}}} =
-\frac{\bar{d}}{s_d / \sqrt{n}}\]</span></p>
-<p>この睡眠データでは <span class="math inline">\(\bar{d} \approx
-0.6267\)</span>，<span class="math inline">\(s_d \approx
-0.6703\)</span>，<span class="math inline">\(n = 15\)</span>
-です。差の平均の標準誤差は <span class="math inline">\(s_d/\sqrt{15}
-\approx 0.1731\)</span> です。丸める前の値を使うと <span class="math inline">\(t \approx 3.6211\)</span>，自由度は <span class="math inline">\(n-1 = 14\)</span>，<span class="math inline">\(p
-\approx 0.0028\)</span> となり，Rの出力と一致します。</p>
-<p><strong>15人を2回測ると，測定値は30個，差は15個</strong>です。これが，検定で使う
+のプログラム後の睡眠時間を <span class="math inline">\(x_i\)</span>，前の睡眠時間を <span class="math inline">\(y_i\)</span> と書くと，表の右端の値は <span class="math inline">\(d_i = x_i - y_i\)</span>
+です。<strong>15人を2回測ると，測定値は30個，差は15個</strong>です。これが，検定で使う
 <span class="math inline">\(n\)</span> が15になる理由です。</p>
+<p>帰無仮説 <span class="math inline">\(H_0 : \mu_d = 0\)</span>
+のもとで，差の平均 <span class="math inline">\(\bar{d}\)</span>
+をその標準誤差 <span class="math inline">\(SE_{\bar{d}}\)</span>
+で割ります。丸める前の値を使うと <span class="math inline">\(t \approx
+3.6211\)</span>，自由度は <span class="math inline">\(n-1 =
+14\)</span>，<span class="math inline">\(p \approx 0.0028\)</span>
+となり，Rの出力と一致します。</p>
+</blockquote>
 <blockquote>
 <p><strong>前提も「差」について考えます。</strong></p>
 <ul>
