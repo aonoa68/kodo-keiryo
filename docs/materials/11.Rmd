@@ -13,7 +13,9 @@ output:
     css: custom.css
 ---
 
-<p style="margin:0 0 1.5em 0;"><a href="../" style="display:inline-block;padding:.4em .9em;border:1px solid #18bc9c;border-radius:4px;color:#18bc9c;text-decoration:none;">&#8592; 授業トップへ戻る</a></p>
+<p style="margin:0 0 1.5em 0;display:flex;flex-wrap:wrap;align-items:center;gap:.6em;"><a href="../" style="display:inline-block;padding:.4em .9em;border:1px solid #18bc9c;border-radius:4px;color:#18bc9c;text-decoration:none;">&#8592; 授業トップへ戻る</a>
+<a href="https://notebook.google.com/notebook/4e6356a0-545f-4cc8-bc39-3070c0e1e279" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:.4em .9em;border:1px solid #0e7462;border-radius:4px;background:#0e7462;color:#fff;text-decoration:none;">第11回のNotebookLMを開く <span aria-hidden="true">↗</span></a>
+</p>
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
