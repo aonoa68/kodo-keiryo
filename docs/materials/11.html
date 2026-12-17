@@ -3607,11 +3607,72 @@ border-radius: 0px;
 <p><span class="math display">\[SE_{\bar{d}}=\frac{0.6703}{\sqrt{15}}\approx
 0.1731\]</span></p>
 <p>です。</p>
-<p><strong>④ t値を求める</strong></p>
-<p>帰無仮説は「差の母平均は0である」ですから、</p>
-<p><span class="math display">\[t=\frac{\bar{d}-0}{s_d/\sqrt{n}}\approx
-3.62\]</span></p>
+<p><strong><span id="paired-t-value">④ t値を求める</span></strong></p>
+<p><strong>まず、帰無仮説を確認する</strong></p>
+<p>今回の帰無仮説は「プログラムの前後で、睡眠時間は平均的に変化しない」です。</p>
+<p>数式で表すと、</p>
+<p><span class="math display">\[H_0:\mu_d=0\]</span></p>
 <p>となります。</p>
+<p>一方、実際に15人を調べると、睡眠時間は平均で0.6267時間増えていました。</p>
+<p>ここで知りたいのは、<strong>この0.6267時間という差は、偶然でも生じる程度の差なのか</strong>ということです。</p>
+<p><strong>標準誤差を基準に考える</strong></p>
+<p>③で求めた標準誤差は0.1731時間でした。</p>
+<p>仮に、同じ0.6267時間の増加が観測されたとしても、標準誤差によって解釈が変わります。</p>
+<table>
+<thead>
+<tr class="header">
+<th align="right">差の平均</th>
+<th align="right">標準誤差</th>
+<th align="right">標準誤差の何個分か</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.6267</td>
+<td align="right">0.6000</td>
+<td align="right">1.04個分</td>
+</tr>
+<tr class="even">
+<td align="right">0.6267</td>
+<td align="right">0.3000</td>
+<td align="right">2.09個分</td>
+</tr>
+<tr class="odd">
+<td align="right">0.6267</td>
+<td align="right">0.1731</td>
+<td align="right">3.62個分</td>
+</tr>
+<tr class="even">
+<td align="right">0.6267</td>
+<td align="right">0.1000</td>
+<td align="right">6.27個分</td>
+</tr>
+</tbody>
+</table>
+<p>標準誤差が小さいほど、同じ差でも、偶然のばらつきでは説明しにくくなります。</p>
+<p>そこで、<strong>帰無仮説で想定した値から、標準誤差の何個分離れているか</strong>を計算します。</p>
+<p>これが <span class="math inline">\(t\)</span> 値です。</p>
+<p><strong>実際に計算する</strong></p>
+<div style="font-size:clamp(13px,3.3vw,100%);overflow-x:auto;">
+<p><span
+class="math display">\[t=\frac{\text{観測された平均値}-\text{帰無仮説で想定した平均値}}{\text{標準誤差}}\]</span></p>
+</div>
+<p>記号に置き換えると、</p>
+<p><span
+class="math display">\[t=\frac{\bar{d}-\mu_0}{SE_{\bar{d}}}\]</span></p>
+<p>帰無仮説では平均の変化量は0なので、</p>
+<p><span
+class="math display">\[t=\frac{\bar{d}-0}{SE_{\bar{d}}}\]</span></p>
+<p>③で求めた標準誤差の公式を使うと、</p>
+<p><span
+class="math display">\[t=\frac{\bar{d}-0}{s_d/\sqrt{n}}\]</span></p>
+<p>実際の数値を代入すると、</p>
+<p><span
+class="math display">\[=\frac{0.6267-0}{0.6703/\sqrt{15}}\]</span></p>
+<p><span
+class="math display">\[\approx\frac{0.6267}{0.1731}\]</span></p>
+<p><span class="math display">\[\boxed{t\approx3.62}\]</span></p>
+<p>つまり、今回観測された睡眠時間の平均増加量は、<strong>帰無仮説で想定した0時間から、標準誤差の約3.62個分離れていた</strong>ということです。</p>
 <p>要するに、<strong>対応のあるt検定とは、前後の差という新しい変数を作り、その変数の母平均が0かどうかを検定すること</strong>です。</p>
 <blockquote>
 <p><strong>式とRの出力を照らし合わせる</strong></p>
