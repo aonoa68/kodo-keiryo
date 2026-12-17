@@ -3701,9 +3701,156 @@ class="math display">\[\approx\frac{0.6267}{0.1731}\]</span></p>
 </div>
 <div id="効果量cohenの-d対応あり" class="section level2">
 <h2>5. 効果量：Cohenの <em>d</em>（対応あり）</h2>
-<p>対応のあるデータの効果量にはいくつかの定義があります。ここでは，<strong>差の平均を，差の標準偏差で割る</strong>
+<p>対応のあるデータの効果量にはいくつかの定義があります。今回は，1人ずつ求めた睡眠時間の変化量（後
+− 前）に注目するので，<strong>差の平均を，差の標準偏差で割る</strong>
 <span class="math inline">\(d_z\)</span> を使います。</p>
-<p><span class="math display">\[d_z = \frac{\bar{d}}{s_d}\]</span></p>
+<p><strong><span id="paired-dz">①
+平均で38分増えたというのは，大きな変化なのか？</span></strong></p>
+<p>今回のデータでは，睡眠時間が平均で約38分増加しました。</p>
+<p>平均で38分増えたという点は同じでも，増加量のばらつきが異なる2つのケースを考えてみましょう。</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th align="right">ケースA</th>
+<th align="right">ケースB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>睡眠時間の平均増加量</td>
+<td align="right">38分</td>
+<td align="right">38分</td>
+</tr>
+<tr class="even">
+<td>増加量の標準偏差</td>
+<td align="right">10分</td>
+<td align="right">100分</td>
+</tr>
+<tr class="odd">
+<td>効果量 <span class="math inline">\(d_z\)</span></td>
+<td align="right"><span class="math inline">\(38/10=3.8\)</span></td>
+<td align="right"><span class="math inline">\(38/100=0.38\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ケースAでは，個人差に比べて平均の増加量が大きい。</li>
+<li>ケースBでは，個人差に比べて平均の増加量が小さい。</li>
+</ul>
+<p>そこで，変化量の標準偏差を基準にして，平均の変化量を評価します。</p>
+<p><strong>② なぜ標準偏差で割るのか？</strong></p>
+<p>平均の変化量が，標準偏差の何個分に相当するのかを求めるためです。</p>
+<p><span
+class="math display">\[d_z=\frac{\text{変化量の平均}}{\text{変化量の標準偏差}}=\frac{\bar{d}}{s_d}\]</span></p>
+<p>第4節で求めた差の平均と標準偏差を，時間単位で代入すると，</p>
+<p><span class="math display">\[d_z \approx
+\frac{0.6267}{0.6703}\]</span></p>
+<p><span class="math display">\[\boxed{d_z\approx 0.93}\]</span></p>
+<p>つまり，平均の増加量は，個人ごとの変化量の標準偏差の約0.93個分に相当します。</p>
+<p><strong>③ では，なぜ標準誤差で割らないのか？</strong></p>
+<p>ここが先ほどの <span class="math inline">\(t\)</span>
+値との違いです。第4節と同じく，帰無仮説を「差の母平均は0である」（<span
+class="math inline">\(H_0: \mu_d=0\)</span>）とします。</p>
+<table>
+<colgroup>
+<col width="18%" />
+<col width="40%" />
+<col width="40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(t\)</span> 値</th>
+<th>効果量 <span class="math inline">\(d_z\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分子</td>
+<td>差の平均</td>
+<td>差の平均</td>
+</tr>
+<tr class="even">
+<td>分母</td>
+<td>差の平均の標準誤差</td>
+<td>差の標準偏差</td>
+</tr>
+<tr class="odd">
+<td>計算式</td>
+<td><span
+class="math inline">\(\dfrac{\bar{d}}{s_d/\sqrt{n}}\)</span></td>
+<td><span class="math inline">\(\dfrac{\bar{d}}{s_d}\)</span></td>
+</tr>
+<tr class="even">
+<td>今回の値</td>
+<td><span class="math inline">\(3.62\)</span></td>
+<td><span class="math inline">\(0.93\)</span></td>
+</tr>
+<tr class="odd">
+<td>知りたいこと</td>
+<td>平均の変化は，偶然のばらつきで説明できるか</td>
+<td>個人差に比べて，平均の変化はどれくらい大きいか</td>
+</tr>
+</tbody>
+</table>
+<p>実は，この2つには次の関係があります。分母の <span
+class="math inline">\(s_d/\sqrt{n}\)</span> で割ることは，その逆数 <span
+class="math inline">\(\sqrt{n}/s_d\)</span> を掛けることと同じです。</p>
+<p><span class="math display">\[t=\frac{\bar{d}}{s_d/\sqrt{n}}
+=\bar{d}\times\frac{\sqrt{n}}{s_d}
+=\frac{\bar{d}}{s_d}\times\sqrt{n}\]</span></p>
+<p>最後の式の <span class="math inline">\(\bar{d}/s_d\)</span>
+が，②で求めた <span class="math inline">\(d_z\)</span> です。</p>
+<p><span class="math display">\[\boxed{t=d_z\sqrt{n}}\]</span></p>
+<p>では，差の平均と差の標準偏差が同じまま，人数だけが増えたと仮定してみましょう。</p>
+<table>
+<thead>
+<tr class="header">
+<th align="right">人数</th>
+<th align="right">効果量 <span class="math inline">\(d_z\)</span></th>
+<th align="right"><span class="math inline">\(t\)</span> 値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">15人</td>
+<td align="right">0.935</td>
+<td align="right">3.62</td>
+</tr>
+<tr class="even">
+<td align="right">60人</td>
+<td align="right">0.935</td>
+<td align="right">7.24</td>
+</tr>
+<tr class="odd">
+<td align="right">150人</td>
+<td align="right">0.935</td>
+<td align="right">11.45</td>
+</tr>
+<tr class="even">
+<td align="right">600人</td>
+<td align="right">0.935</td>
+<td align="right">22.90</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>15人の行が今回のデータです。残りの3行は人数だけを変えた仮想例です。<span
+class="math inline">\(d_z\)</span> の値は <span
+class="math inline">\(0.93497\ldots\)</span>
+で，②では小数第2位まで，この表では小数第3位まで表示しています。<span
+class="math inline">\(t\)</span>
+値の計算には，丸める前の値を使っています。</p>
+</blockquote>
+<p>例えば，15人から60人に増えると，人数は4倍になり，標準誤差は半分になります。同じ平均増加量でも，<span
+class="math inline">\(t\)</span>
+値は3.62から7.24へと2倍になります。一方，個人差に対する平均増加量の大きさは変わらないので，<span
+class="math inline">\(d_z\)</span> は同じです。</p>
+<p><strong>平均の推定精度と変化の大きさを区別するために，<span
+class="math inline">\(d_z\)</span>
+では差の標準偏差で割ります。</strong></p>
+<p><strong>Rで効果量を求める</strong></p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># 第4節で作った15人分の差を使う</span></span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>d_paired <span class="ot">&lt;-</span> <span class="fu">mean</span>(diff_sleep) <span class="sc">/</span> <span class="fu">sd</span>(diff_sleep)</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">round</span>(d_paired, <span class="dv">2</span>)</span></code></pre></div>
