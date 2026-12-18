@@ -3978,13 +3978,92 @@ class="math inline">\(d_z\)</span>
 <span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">sd</span>(diff_sleep) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(diff_sleep))  <span class="co"># 差の平均の標準誤差</span></span></code></pre></div>
 <p><code>length(diff_sleep)</code> は差の個数（15），<code>sqrt()</code>
 は平方根を求めます。2行目は，差の標準偏差を <span class="math inline">\(\sqrt{15}\)</span> で割る計算です。</p>
-<p><strong>差の平均の標準誤差</strong>は，差の分散を人数で割り，平方根を取って求めます。対応を無視すると，共分散の項が抜け，分子に前後の分散の和（約1.9235）が入ります。</p>
-<ul>
-<li>対応を考慮した場合　<span class="math inline">\(SE \approx
-\sqrt{0.4492/15} \approx 0.1731\)</span></li>
-<li>対応を無視した場合　<span class="math inline">\(SE \approx
-\sqrt{1.9235/15} \approx 0.3581\)</span></li>
-</ul>
+<p><strong><span id="covariance-and-t">共分散は <span
+class="math inline">\(t\)</span>
+値のどこに入るのか？</span></strong></p>
+<p>第4節の④で，帰無仮説を「差の母平均は0である」として，次のように計算しました。</p>
+<p><span
+class="math display">\[t=\frac{\text{平均差}-0}{\text{平均差の標準誤差}}\]</span></p>
+<p>同じ15人について「後の平均 − 前の平均」を計算しても，1人ずつ「後 −
+前」を求めてから平均しても，分子は同じです。</p>
+<p><span class="math display">\[\bar{x}-\bar{y}=\bar{d}\approx
+0.6267\]</span></p>
+<p>では，<strong>分母に注目して，2つの式を比べてみましょう。</strong>
+後の標本分散を <span
+class="math inline">\(s_x^2\)</span>，前の標本分散を <span
+class="math inline">\(s_y^2\)</span>，前後の標本共分散を <span
+class="math inline">\(s_{xy}\)</span> と書きます。Rでは
+<code>cov(sleep_data$after, sleep_data$before)</code>
+で，15人の前後の標本共分散（約0.7371）を求められます。</p>
+<p><strong>① 対応を無視した場合</strong></p>
+<p>前後を独立な2群として扱うと，共分散を0とみなして計算します。今回は前後とも
+<span class="math inline">\(n=15\)</span>
+人なので，ウェルチ法の式を次のようにまとめられます。</p>
+<p><span class="math display">\[t=\frac{\bar{x}-\bar{y}}
+{\sqrt{\dfrac{s_x^2+s_y^2}{n}}}\]</span></p>
+<p><strong>② 対応を考慮した場合</strong></p>
+<p>1人ずつ差を取ると，先ほどの分散の式から，差の標本分散は次のようになります。</p>
+<p><span
+class="math display">\[s_d^2=s_x^2+s_y^2{\color{red}{-2s_{xy}}}\]</span></p>
+<p>差の分散を人数で割り，平方根を取ると，差の平均の標準誤差になります。第4節で求めた標準誤差 <span
+class="math inline">\(s_d/\sqrt{n}=\sqrt{s_d^2/n}\)</span>
+に，この式を当てはめます。</p>
+<p><span class="math display">\[t=\frac{\bar{d}}{s_d/\sqrt{n}}
+=\frac{\bar{x}-\bar{y}}
+{\sqrt{\dfrac{s_x^2+s_y^2{\color{red}{-2s_{xy}}}}{n}}}\]</span></p>
+<p><strong>赤字の <span class="math inline">\(-2s_{xy}\)</span>
+が，①と②の違いです。</strong>
+同じ人の前後の値を組にして差を取ると，今回の15人に見られる「前に長く眠っていた人ほど，後も長く眠っている」という傾向が分母に反映されます。</p>
+<p><strong>③ 共分散が <span class="math inline">\(t\)</span>
+値に与える影響</strong></p>
+<p>平均差を今回と同じ0.6267時間とし，前後それぞれの分散と人数も固定します。①の計算と比べて，②ではどう変わるでしょうか。</p>
+<table>
+<thead>
+<tr class="header">
+<th>前後の標本共分散</th>
+<th>差の分散</th>
+<th>平均差の標準誤差</th>
+<th><span class="math inline">\(t\)</span> 値の絶対値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正（<span class="math inline">\(s_{xy}&gt;0\)</span>）</td>
+<td>小さくなる</td>
+<td>小さくなる</td>
+<td>大きくなる</td>
+</tr>
+<tr class="even">
+<td>0（<span class="math inline">\(s_{xy}=0\)</span>）</td>
+<td>同じ</td>
+<td>同じ</td>
+<td>同じ</td>
+</tr>
+<tr class="odd">
+<td>負（<span class="math inline">\(s_{xy}&lt;0\)</span>）</td>
+<td>大きくなる</td>
+<td>大きくなる</td>
+<td>小さくなる</td>
+</tr>
+</tbody>
+</table>
+<p>今回は共分散が正なので，分散の和から正の数を引きます。差の分散が小さくなると，分母の標準誤差も小さくなります。<strong>同じ平均差をより小さい数で割るので，<span
+class="math inline">\(t\)</span>
+値の絶対値は大きくなります。</strong></p>
+<p><strong>④ 実際のデータを代入する</strong></p>
+<p><strong>対応を無視した場合</strong>　前後の分散を足すと，<span
+class="math inline">\(1.2571+0.6664=1.9235\)</span> です。</p>
+<p><span
+class="math display">\[t\approx\frac{0.6267}{\sqrt{\dfrac{1.2571+0.6664}{15}}}
+\approx\frac{0.6267}{0.3581}\approx 1.75\]</span></p>
+<p><strong>対応を考慮した場合</strong>　分散の和から，共分散 <span
+class="math inline">\(0.7371\)</span> の2倍を引きます。</p>
+<div style="font-size:clamp(13px,3.2vw,100%);overflow-x:auto;">
+<p><span class="math display">\[t\approx\frac{0.6267}
+{\sqrt{\dfrac{1.2571+0.6664{\color{red}{-2\times 0.7371}}}{15}}}
+\approx\frac{0.6267}{0.1731}\approx 3.62\]</span></p>
+</div>
+<p>今回，平均差はどちらも約0.6267時間です。<strong>共分散の項を入れると，分母が0.3581から0.1731に小さくなる</strong>ため，次のように結果が変わります。</p>
 <table>
 <thead>
 <tr class="header">
