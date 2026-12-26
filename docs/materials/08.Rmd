@@ -443,7 +443,7 @@ cor.test(mtcars$___, mtcars$___)
 | `mtcars` | `wt` × `mpg` | r = **−0.87**（強い負） |
 | `airquality` | `Ozone` × `Temp` | r = 0.70（**欠損37件**） |
 | `penguins` | `bill_len` × `flipper_len` | r = 0.66（欠損2件） |
-| `swiss` | 州ごとの6つの指標 | 自分で選んでください |
+| `swiss` | スイスの47地域ごとの6つの指標 | 自分で選んでください |
 | `USArrests` | 州ごとの犯罪率と都市人口率 | 自分で選んでください |
 
 #### やること

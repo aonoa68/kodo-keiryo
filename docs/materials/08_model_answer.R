@@ -50,7 +50,8 @@ cor.test(mtcars$hp, mtcars$mpg)
 #
 # ただし，これは相関であって因果ではありません。
 # 馬力の大きい車は車体も重いので，重さが両方に効いている可能性があります
-# （演習3で wt との相関を見ると，そのことが確かめられます）。
+# （演習3の相関行列で hp と wt は r = 0.659 の正の相関です。ただしこれだけで
+# 重さが原因だと決まるわけではありません）。
 
 
 # ------------------------------------------------------------
@@ -120,8 +121,10 @@ ggplot(airquality, aes(x = Temp, y = Ozone)) +
        x = "気温 (°F)", y = "オゾン濃度 (ppb)") +
   theme_bw()
 
-# 「Removed 37 rows containing non-finite values」という警告が出ます。
+# 「Removed 37 rows containing missing values or values outside the scale range
+# (`geom_point()`)」のような警告が出ます（直線を引く側からも似た警告が出ます）。
 # Ozone の欠損37件が図から落ちた、という意味です。エラーではありません。
+# 文面は ggplot2 のバージョンで少し違います。
 
 
 # 2. 相関係数
