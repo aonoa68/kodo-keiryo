@@ -332,7 +332,7 @@ t.test(diff_sleep, mu = 0)
 
 `sleep ~ time` で指定できるのは，どの数値をどの時点に分けるかです。誰の前後を組にするかという情報は，この式に含まれていません。
 
-`t.test(sleep ~ time, data = sleep_long, paired = TRUE)` のように`paired = TRUE` を加えると，`cannot use 'paired' in formula method` というエラーになります。方法1のように，同じID順にそろえた2列を渡してください。
+`t.test(sleep ~ time, data = sleep_long, paired = TRUE)` のように`paired = TRUE` を加えると，`cannot use 'paired' in formula method` というエラーになります（R 4.4.0 の NEWS に，式の方式で `paired` が渡されたときにエラーにする変更が載っています。それより前の版の動きは未確認です）。方法1のように，同じID順にそろえた2列を渡してください。
 
 </details>
 
@@ -889,7 +889,7 @@ t.test(anxiety_data$post, anxiety_data$pre, paired = ___)
 
 `ChickWeight` や `CO2` を使う場合は，比較する2時点または2濃度を先に決めてください。両方の測定値がある個体をIDで対応づけ，1行に1個体ずつ並べます。`ChickWeight` には，12時点すべての記録がそろっていない個体もいます。
 
-`sleep` はRに付属するデータで，Studentがt検定を発表した論文で使った例です。
+`sleep` はRに付属するデータで，ヘルプでは Student（1908）と Cushny と Peebles（1905）が出典に挙げられています。
 `group` は薬の種類，`extra` は対照条件と比べて睡眠時間が何時間増えたかを表します（`msleep` とは別のデータです）。
 
 ```r
